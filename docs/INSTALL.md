@@ -2,42 +2,39 @@
 
 ATYRO CLOUD targets Pterodactyl Panel 2.0.x. It is not a Pterodactyl 1.11.x theme.
 
-## A. From a GitHub release (recommended)
+## From a GitHub release
 
-The release installer needs `curl`, PHP CLI, `sha256sum`, and a working Panel 2.0 installation. No Node.js is required on the production host.
+The installer needs `curl`, PHP CLI, `sha256sum`, `unzip`, and a working Pterodactyl 2.0 installation. Node.js is not required on the production host.
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/get.sh) /var/www/pterodactyl
 ```
 
-Add `--activate` to make ATYRO the global theme. Without it, use **Admin → Themes → Preview for me** before global activation. The installer verifies `atyro.pteroext` with the published `SHA256SUMS` file before installing it and saves an extensions backup under `storage/app/atyro-backups` by default.
+Add `--activate` to activate ATYRO globally. Otherwise, use **Admin → Themes → Preview for me** before activation. The installer verifies the release checksum and archive, then backs up the existing extensions directory before installation. A missing asset or checksum stops installation before the Panel is modified.
 
-## B. From source (development copy only)
+## From source (development checkout only)
 
-Requirements: Pterodactyl 2.0 source checkout with `packages/sdk`, PHP 8.3+, Composer, and Node.js 22.12+.
+Install Panel dependencies at the Panel root:
 
 ```bash
-./scripts/install-local.sh /path/to/pterodactyl-panel
+composer install --no-dev --no-interaction
+npm ci
+npm run sdk:testing
 ```
 
-This stages the source in the Panel's extensions directory, installs dependencies, generates theme types, runs typecheck/tests/build/doctor, and only then publishes the new source. It keeps the previous source available to restore if publishing fails.
+Then use:
 
-## Update
+```bash
+/path/to/Theam/scripts/install-local.sh /path/to/pterodactyl-panel
+```
 
-Install a newer release using the same command. The Panel's installer replaces the package while preserving the extension's enabled state and settings as supported by the Panel.
+The script links the Panel SDK, reuses the root dependency tree, stages the source, runs checks/build/doctor, and only then replaces the development extension. It does not run nested npm install.
 
-## Remove / recovery
-
-To return to classic:
+## Recovery
 
 ```bash
 php artisan p:theme:reset
-```
-
-Then remove the extension:
-
-```bash
 php artisan p:extension:remove atyro
 ```
 
-For emergency diagnosis, Pterodactyl 2.0 safe mode (`?safe_mode=1`) bypasses extension themes for the current request.
+Pterodactyl 2.0 safe mode (`?safe_mode=1`) bypasses extension themes for the current request.

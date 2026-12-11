@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+
+- Fix CI dependency resolution by reusing the Panel 2.0 frontend dependency tree and explicitly linking the Panel SDK.
+- Make source installation use the Panel's installed toolchain instead of running a second npm dependency installation inside the extension.
+- Publish a verified GitHub Release automatically after the main-branch CI build passes.
+- Ensure releases contain the exact `atyro.pteroext` and `SHA256SUMS` assets required by the one-command installer.
+- Improve installer download errors, checksum handling, and archive validation.
+
 ## 1.1.0
 
 - Align package and extension versions.

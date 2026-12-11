@@ -1,7 +1,7 @@
 {
     "name": "atyro",
     "private": true,
-    "version": "1.1.0",
+    "version": "1.1.1",
     "type": "module",
     "scripts": {
         "build": "vite build",
@@ -14,7 +14,6 @@
         "verify": "node scripts/verify-manifest.mjs && node scripts/verify-css.mjs"
     },
     "devDependencies": {
-        "@pterodactyl/sdk": "file:../../packages/sdk",
         "@tanstack/react-query": "^5",
         "@base-ui/react": "^1.6.0",
         "@tanstack/form-core": "^1.33.0",

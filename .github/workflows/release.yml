@@ -1,62 +1,63 @@
 name: release
 on:
-  push:
-    tags: ['v*']
-env:
-  PANEL_REF: v2.0.0
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+permissions:
+  actions: read
+  contents: write
 jobs:
-  release:
+  publish:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - name: Check out theme
+      - name: Check out the exact tested commit
         uses: actions/checkout@v4
         with:
-          path: theme
-      - name: Check out Pterodactyl Panel
-        uses: actions/checkout@v4
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Download verified build artifact
+        uses: actions/download-artifact@v4
         with:
-          repository: pterodactyl/panel
-          ref: ${{ env.PANEL_REF }}
-          path: panel
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.4'
-          extensions: mbstring, intl, pdo_mysql, posix, zip, bcmath, gd, curl, xml
-          tools: composer:v2
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install Panel PHP and frontend dependencies; build SDK test runtime
-        working-directory: panel
+          name: atyro-release
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: release-assets
+      - name: Validate package and prepare release tag
+        id: meta
+        shell: bash
         run: |
-          composer install --no-dev --no-interaction --prefer-dist
-          cp .env.example .env
-          php artisan key:generate --force
-          npm ci --no-audit --no-fund
-          npm run sdk:testing
-      - name: Install theme into the Panel checkout
-        run: |
-          mkdir -p panel/extensions
-          cp -a theme panel/extensions/atyro
-      - name: Typecheck, test, build, doctor and package
-        working-directory: panel/extensions/atyro
-        run: |
-          npm install --no-audit --no-fund
-          npm run types
-          npm run typecheck
-          npm test
-          npm run build
-          php ../../artisan p:extension:doctor .
-          php ../../artisan p:extension:pack . --force --output=atyro.pteroext
-          unzip -t atyro.pteroext
-          sha256sum atyro.pteroext > SHA256SUMS
-      - name: Publish release assets
+          set -Eeuo pipefail
+          test -s release-assets/atyro.pteroext
+          test -s release-assets/SHA256SUMS
+          (cd release-assets && sha256sum --check SHA256SUMS)
+          unzip -t release-assets/atyro.pteroext
+          VERSION="$(node -p "require('./extension.json').version")"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "Invalid extension.json version: $VERSION" >&2
+            exit 1
+          }
+          TAG="v$VERSION"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Release $TAG already has a Git tag; bump package.json and extension.json before publishing another release."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish latest GitHub release
+        if: steps.meta.outputs.skip != 'true'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ github.event.workflow_run.head_sha }}
+          name: ATYRO CLOUD ${{ steps.meta.outputs.tag }}
+          generate_release_notes: true
           files: |
-            panel/extensions/atyro/atyro.pteroext
-            panel/extensions/atyro/SHA256SUMS
+            release-assets/atyro.pteroext
+            release-assets/SHA256SUMS

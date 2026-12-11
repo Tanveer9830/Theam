@@ -5,6 +5,8 @@ on:
   pull_request:
 env:
   PANEL_REF: v2.0.0
+permissions:
+  contents: read
 jobs:
   build-test-package:
     runs-on: ubuntu-latest
@@ -28,7 +30,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.12'
       - name: Check shell scripts
         run: |
           bash -n theme/get.sh
@@ -41,26 +43,32 @@ jobs:
           php artisan key:generate --force
           npm ci --no-audit --no-fund
           npm run sdk:testing
-      - name: Install theme into the Panel checkout
+      - name: Install theme into the Panel checkout and link its SDK
         run: |
-          mkdir -p panel/extensions
-          cp -a theme panel/extensions/atyro
-      - name: Typecheck, tests, build, doctor and package
+          mkdir -p panel/extensions/atyro panel/node_modules/@pterodactyl
+          tar --exclude=.git -C theme -cf - . | tar -C panel/extensions/atyro -xf -
+          ln -sfn ../../packages/sdk panel/node_modules/@pterodactyl/sdk
+      - name: Verify, typecheck, test, build, doctor and package
         working-directory: panel/extensions/atyro
         run: |
-          npm install --no-audit --no-fund
+          npm run verify
           npm run types
           npm run typecheck
           npm test
           npm run build
           php ../../artisan p:extension:doctor .
           php ../../artisan p:extension:pack . --force --output=atyro.pteroext
-          unzip -t atyro.pteroext
           test -s dist/client.js
           test -s dist/theme.css
-      - name: Upload verified package artifact
+          unzip -t atyro.pteroext
+          sha256sum atyro.pteroext > SHA256SUMS
+          mkdir -p "$GITHUB_WORKSPACE/release-assets"
+          cp atyro.pteroext SHA256SUMS "$GITHUB_WORKSPACE/release-assets/"
+      - name: Upload verified release package
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
-          name: atyro-pteroext
-          path: panel/extensions/atyro/atyro.pteroext
+          name: atyro-release
+          path: release-assets/
           if-no-files-found: error
+          retention-days: 14

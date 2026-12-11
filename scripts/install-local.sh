@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build and install from source into a Pterodactyl 2.0 development checkout.
-# Usage: ./scripts/install-local.sh /var/www/pterodactyl
+# Usage: ./scripts/install-local.sh /path/to/pterodactyl-panel
 set -Eeuo pipefail
 
 P="${1:?Usage: install-local.sh <panel-dir>}"
@@ -21,6 +21,12 @@ if (( NODE_MAJOR < 22 || (NODE_MAJOR == 22 && NODE_MINOR < 12) )); then
   echo "Node.js 22.12+ is required; found $(node --version)." >&2
   exit 1
 fi
+for tool in tsc vitest vite; do
+  [ -x "$P/node_modules/.bin/$tool" ] || {
+    echo "The Panel frontend dependencies are missing ($tool not found). Run 'cd $P && npm ci && npm run sdk:testing' first." >&2
+    exit 1
+  }
+done
 
 mkdir -p "$P/extensions"
 cleanup() {
@@ -36,13 +42,15 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# Copy without bringing Git metadata, caches, or installed dependencies along.
-mkdir -p "$STAGE"
+# Stage only source files and link the SDK; use dependencies already installed by the Panel root.
+mkdir -p "$STAGE/node_modules/@pterodactyl"
 cp -a "$HERE/." "$STAGE/"
 rm -rf "$STAGE/.git" "$STAGE/node_modules" "$STAGE/dist"
+mkdir -p "$STAGE/node_modules/@pterodactyl"
+ln -s "$P/packages/sdk" "$STAGE/node_modules/@pterodactyl/sdk"
 
 cd "$STAGE"
-npm install --no-audit --no-fund
+npm run verify
 npm run types
 npm run typecheck
 npm test

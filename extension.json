@@ -3,7 +3,7 @@
     "id": "atyro",
     "type": "theme",
     "name": "ATYRO CLOUD",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "Premium black and crimson theme for ATYRO CLOUD HOSTING: sidebar shell, branded sign-in, server cards with live usage, and admin-editable branding.",
     "icon": "palette",
     "requires": {
@@ -52,7 +52,7 @@
             "copyrightText": {
                 "type": "text",
                 "label": "Copyright text",
-                "default": "© ATYRO CLOUD HOSTING. All rights reserved.",
+                "default": "\u00a9 ATYRO CLOUD HOSTING. All rights reserved.",
                 "maxLength": 120,
                 "tab": "Branding"
             },
