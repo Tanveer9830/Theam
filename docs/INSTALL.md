@@ -1,18 +1,24 @@
-# Install
+# Install and update
 
-ATYRO CLOUD has separate installers for the two Pterodactyl frontend generations.
+## Install Panel + ATYRO in one command
 
-## One command: Panel + theme
-
-Run as root:
+Run on a supported Ubuntu/Debian VPS as root:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/install-all.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/install.sh)
 ```
 
-If Panel is already installed at `/var/www/pterodactyl`, the script skips Panel setup and installs the matching theme. If no Panel is present, it starts the community-maintained interactive Pterodactyl installer, waits for that process to finish, detects the installed Panel generation, and installs the corresponding ATYRO package.
+The root `install.sh` entry point delegates to `install-all.sh`. If a Panel already exists at `/var/www/pterodactyl`, it skips Panel installation and installs the matching theme. If no Panel exists, it starts the community-maintained interactive Pterodactyl installer; choose Panel (not Wings-only), complete all prompts, and allow the wrapper to detect the installed version and install ATYRO.
 
-This wrapper does not silently erase or replace a non-empty directory without a Panel `artisan` file. The community Panel installer is not the official Pterodactyl project; review it and take a backup before fresh installation.
+The fresh Panel installer is community-maintained and is not the official Pterodactyl project. Back up the VPS and review its source before execution. Do not run a production Panel installation inside GitHub Codespaces or a restricted container without the required system services.
+
+## Update theme only
+
+```bash
+sudo bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/update.sh)
+```
+
+This detects Panel 1.x/2.x and updates only the matching ATYRO theme. It does not reinstall Pterodactyl.
 
 ## Panel 2.x only
 
@@ -20,29 +26,10 @@ This wrapper does not silently erase or replace a non-empty directory without a 
 bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/get.sh) /var/www/pterodactyl
 ```
 
-Add `--activate` to activate globally; otherwise preview from Admin → Themes → Preview for me. The installer verifies the package checksum, validates the archive, and backs up the extensions directory.
-
 ## Panel 1.x only
 
-Extract the `atyro-legacy-v1.tar.gz` release asset and run:
+Extract `atyro-legacy-v1.tar.gz` from the latest GitHub Release and run `sudo bash legacy-v1/install.sh /var/www/pterodactyl`.
 
-```bash
-sudo bash legacy-v1/install.sh /var/www/pterodactyl
-```
+## Recovery
 
-The installer modifies only the client wrapper and AdminLTE layout to load the legacy stylesheet. It creates a backup first and is safe to rerun for stylesheet updates.
-
-Uninstall and restore the original templates:
-
-```bash
-sudo bash legacy-v1/uninstall.sh /var/www/pterodactyl
-```
-
-## Recovery on 2.x
-
-```bash
-php artisan p:theme:reset
-php artisan p:extension:remove atyro
-```
-
-The legacy 1.x adapter does not use the 2.x extension manager.
+For 1.x, run `sudo bash legacy-v1/uninstall.sh /var/www/pterodactyl`. For 2.x, run `php artisan p:theme:reset` followed by `php artisan p:extension:remove atyro`.
