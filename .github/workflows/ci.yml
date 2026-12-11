@@ -34,8 +34,10 @@ jobs:
           node-version: '22.12'
       - name: Check shell scripts
         run: |
-          bash -n theme/get.sh
+          bash -n theme/install.sh
           bash -n theme/install-all.sh
+          bash -n theme/update.sh
+          bash -n theme/get.sh
           for file in theme/scripts/*.sh theme/legacy-v1/*.sh; do bash -n "$file"; done
       - name: Install Panel PHP and frontend dependencies; build SDK test runtime
         working-directory: panel
