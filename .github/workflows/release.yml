@@ -19,14 +19,14 @@ jobs:
       - name: Check out the exact tested commit
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
       - name: Download verified build artifacts
         uses: actions/download-artifact@v4
         with:
           name: atyro-release
-          run-id: \${{ github.event.workflow_run.id }}
-          github-token: \${{ secrets.GITHUB_TOKEN }}
-          repository: \${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
           path: release-assets
       - name: Validate both packages and prepare release tag
         id: meta
@@ -56,9 +56,9 @@ jobs:
         if: steps.meta.outputs.skip != 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: \${{ steps.meta.outputs.tag }}
-          target_commitish: \${{ github.event.workflow_run.head_sha }}
-          name: ATYRO CLOUD \${{ steps.meta.outputs.tag }}
+          tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ github.event.workflow_run.head_sha }}
+          name: ATYRO CLOUD ${{ steps.meta.outputs.tag }}
           generate_release_notes: true
           files: |
             release-assets/atyro.pteroext

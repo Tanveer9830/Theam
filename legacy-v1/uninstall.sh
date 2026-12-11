@@ -2,7 +2,7 @@
 # Restore original Panel 1.x templates/assets from the installer backup.
 # Usage: sudo bash uninstall.sh /var/www/pterodactyl
 set -Eeuo pipefail
-PANEL_DIR="\${1:-/var/www/pterodactyl}"
+PANEL_DIR="${1:-/var/www/pterodactyl}"
 PANEL_DIR="$(cd -- "$PANEL_DIR" 2>/dev/null && pwd)" || { echo "Panel directory not found." >&2; exit 1; }
 STATE="$PANEL_DIR/storage/app/atyro-legacy-v1.state"
 [ -f "$STATE" ] || { echo "No ATYRO legacy install state found in $PANEL_DIR." >&2; exit 1; }

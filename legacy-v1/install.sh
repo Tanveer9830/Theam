@@ -3,7 +3,7 @@
 # Usage: sudo bash install.sh /var/www/pterodactyl
 set -Eeuo pipefail
 
-PANEL_DIR="\${1:-/var/www/pterodactyl}"
+PANEL_DIR="${1:-/var/www/pterodactyl}"
 DRY_RUN=0
 shift || true
 for argument in "$@"; do
@@ -13,7 +13,7 @@ for argument in "$@"; do
     esac
 done
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PANEL_DIR="$(cd -- "$PANEL_DIR" 2>/dev/null && pwd)" || {
     echo "Panel directory does not exist. Pass the installed Panel path." >&2
     exit 1
@@ -38,9 +38,9 @@ if [ -f "$PANEL_DIR/app/Console/Commands/Extensions/InstallCommand.php" ]; then
 fi
 
 CHANGELOG_VERSION="$(sed -nE '/^## v1\.[0-9]+\.[0-9]+$/ { s/^## v//; p; q; }' "$PANEL_DIR/CHANGELOG.md" 2>/dev/null || true)"
-PANEL_VERSION="\${ATYRO_PANEL_VERSION:-$CHANGELOG_VERSION}"
+PANEL_VERSION="${ATYRO_PANEL_VERSION:-$CHANGELOG_VERSION}"
 if [ -z "$PANEL_VERSION" ] || ! php -r 'exit(version_compare($argv[1], "1.11.0", ">=") && version_compare($argv[1], "2.0.0", "<") ? 0 : 1);' "$PANEL_VERSION"; then
-    echo "Unsupported or unknown Panel version: \${PANEL_VERSION:-unknown}. ATYRO legacy theme supports Pterodactyl 1.11.x–1.x." >&2
+    echo "Unsupported or unknown Panel version: ${PANEL_VERSION:-unknown}. ATYRO legacy theme supports Pterodactyl 1.11.x–1.x." >&2
     echo "The provided source archive identifies its 1.12.3 code line; this adapter is also CI-tested against the current 1.x release." >&2
     exit 1
 fi

@@ -4,9 +4,9 @@
 # Usage: sudo bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/install-all.sh)
 set -Eeuo pipefail
 
-PANEL_DIR="\${PANEL_DIR:-/var/www/pterodactyl}"
-ATYRO_REPO="\${ATYRO_REPO:-Tanveer9830/Theam}"
-ATYRO_TAG="\${ATYRO_TAG:-latest}"
+PANEL_DIR="${PANEL_DIR:-/var/www/pterodactyl}"
+ATYRO_REPO="${ATYRO_REPO:-Tanveer9830/Theam}"
+ATYRO_TAG="${ATYRO_TAG:-latest}"
 ACTIVATE=0
 for argument in "$@"; do
     case "$argument" in

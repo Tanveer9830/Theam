@@ -4,9 +4,9 @@
 # Optional: ATYRO_REPO=owner/repo, ATYRO_TAG=latest|v1.1.2, ATYRO_SHA256=<64-hex>, ATYRO_BACKUP_DIR=<directory>.
 set -Eeuo pipefail
 
-REPO="\${ATYRO_REPO:-Tanveer9830/Theam}"
-TAG="\${ATYRO_TAG:-latest}"
-P="\${1:-/var/www/pterodactyl}"
+REPO="${ATYRO_REPO:-Tanveer9830/Theam}"
+TAG="${ATYRO_TAG:-latest}"
+P="${1:-/var/www/pterodactyl}"
 [ "$#" -eq 0 ] || shift
 ACTIVATE=0
 for arg in "$@"; do [ "$arg" = "--activate" ] && ACTIVATE=1; done
@@ -39,7 +39,7 @@ if ! curl --fail --location --silent --show-error --retry 2 --retry-delay 1 \
   exit 1
 fi
 
-if [ -n "\${ATYRO_SHA256:-}" ]; then
+if [ -n "${ATYRO_SHA256:-}" ]; then
   [[ "$ATYRO_SHA256" =~ ^[A-Fa-f0-9]{64}$ ]] || { echo "ATYRO_SHA256 must contain 64 hexadecimal characters." >&2; exit 1; }
   echo "$ATYRO_SHA256  $PACKAGE" | sha256sum --check --status || { echo "Checksum mismatch. Aborting." >&2; exit 1; }
 else
@@ -67,7 +67,7 @@ run() {
   fi
 }
 
-BACKUP_DIR="\${ATYRO_BACKUP_DIR:-$P/storage/app/atyro-backups}"
+BACKUP_DIR="${ATYRO_BACKUP_DIR:-$P/storage/app/atyro-backups}"
 mkdir -p "$BACKUP_DIR"
 BACKUP="$BACKUP_DIR/atyro-$(date +%Y%m%d-%H%M%S).tar.gz"
 echo "== Backing up existing extensions =="
