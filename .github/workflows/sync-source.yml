@@ -8,6 +8,7 @@ permissions:
   contents: write
 jobs:
   sync-source:
+    if: startsWith(github.event.head_commit.message, 'Stage ATYRO source archive')
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -25,9 +26,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/atyro-unpacked"
           unzip -q "$RUNNER_TEMP/atyro-source.zip" -d "$RUNNER_TEMP/atyro-unpacked"
           test -d "$RUNNER_TEMP/atyro-unpacked/Theam-main"
-          rsync -a --delete --exclude='.git/' "$RUNNER_TEMP/atyro-unpacked/Theam-main/" "$GITHUB_WORKSPACE/"
+          rsync -a --delete --exclude='.git/' --exclude='.github/workflows/sync-source.yml' "$RUNNER_TEMP/atyro-unpacked/Theam-main/" "$GITHUB_WORKSPACE/"
           git add -A
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish ATYRO CLOUD v1.3.3 source"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish ATYRO CLOUD v1.3.4 source"
             git push
           fi
