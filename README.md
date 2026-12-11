@@ -2,6 +2,14 @@
 
 A black-and-crimson hosting-panel theme with responsive layouts, branded sign-in styling, server cards, and the visible **Made by Tanveer** watermark.
 
+## Live browser preview
+
+Open the [ATYRO browser preview](https://tanveer9830.github.io/Theam/preview/) on your phone or desktop. It includes an interactive **Client view / Admin view** switch and requires no Pterodactyl installation.
+
+To enable it, turn on **Settings → Pages** for this repository and select the `main` branch with the `/ (root)` folder. GitHub Pages may take a few minutes to publish after enabling.
+
+The preview is a standalone visual mockup; its buttons do not connect to a live Panel or perform real server actions.
+
 ## Compatibility
 
 | Panel line | Install format | Compatibility |
