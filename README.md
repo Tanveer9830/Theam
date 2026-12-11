@@ -1,26 +1,38 @@
-# ATYRO CLOUD Theme
+# ATYRO CLOUD Theme — repository setup
 
-Premium black-and-crimson theme for **Pterodactyl Panel 2.0.x**.
-
-## Source package
-
-Download the complete fixed source package:
-
-- [atyro-cloud-theme-1.1.0-source.zip](./atyro-cloud-theme-1.1.0-source.zip)
-
-The ZIP contains the theme source, settings, scripts, documentation, and its own CI/release workflow templates.
+This repository is reserved for the ATYRO CLOUD theme for **Pterodactyl Panel 2.0.x**.
 
 ## Compatibility
 
-- Pterodactyl Panel: 2.0.x (built against the official v2.0.0 SDK)
-- PHP: 8.3+
-- Node.js: 22.12+ for source builds
-- Not compatible with Pterodactyl 1.11.x.
+- Pterodactyl Panel 2.0.x (SDK v2.0.0 target)
+- PHP 8.3+
+- Node.js 22.12+ for source builds
+- Not compatible with Pterodactyl 1.11.x
 
-## Verification
+## Project package
 
-Static manifest, CSS, shell syntax, and metadata checks pass in the build workspace. Full SDK typecheck, Vitest, production build, Panel doctor/package, and mobile/browser integration checks are run by the repository's GitHub Actions workflow where configured. A real production Panel installation and manual mobile browser review remain separate checks.
+The repaired source package is currently attached to the ChatGPT conversation as:
+
+`atyro-cloud-theme-1.1.0-source.zip`
+
+It is not yet stored in this GitHub repository. The GitHub connection available for this task can create text files and Git objects, but does not expose a binary upload operation for this ZIP. I am not marking the source as uploaded until it is actually present in the repository.
+
+## Changes prepared in the source package
+
+- Aligned package and extension version to 1.1.0.
+- Added PHP compatibility metadata.
+- Reworked CI/release workflow setup to install Panel frontend dependencies and build the SDK test runtime before type generation, tests and build.
+- Made local source installation stage-first and rollback-aware.
+- Made the release installer use this repository by default and verify SHA256SUMS.
+- Avoided deleting the entire extensions directory during rollback.
+- Updated install and verification documentation.
+
+## Verification status
+
+Manifest, CSS, shell syntax, JavaScript config syntax, and package/manifest metadata checks pass in the local workspace.
+
+The full SDK typecheck, Vitest suite, production build, Panel doctor/package, actual Panel installation, and real mobile-browser checks have **not** been completed. They require the actual Pterodactyl 2.0 checkout and a separate test Panel. Do not treat this repository setup or source ZIP as a verified release.
 
 ## Safety
 
-Do not install on a production panel until the CI workflow succeeds and the built package has been tested on a disposable Pterodactyl 2.0 instance. The source ZIP is not a compiled `.pteroext` release.
+Test on a disposable Panel first. Do not install an unverified extension on a production Panel.
