@@ -1,0 +1,33 @@
+name: Sync packaged ATYRO source
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source/READY'
+permissions:
+  contents: write
+jobs:
+  sync-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebuild the source tree from the uploaded archive
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test -f source/READY
+          cat source/atyro-source.b64.part* > "$RUNNER_TEMP/atyro-source.b64"
+          base64 --decode "$RUNNER_TEMP/atyro-source.b64" > "$RUNNER_TEMP/atyro-source.zip"
+          unzip -tq "$RUNNER_TEMP/atyro-source.zip"
+          mkdir -p "$RUNNER_TEMP/atyro-unpacked"
+          unzip -q "$RUNNER_TEMP/atyro-source.zip" -d "$RUNNER_TEMP/atyro-unpacked"
+          test -d "$RUNNER_TEMP/atyro-unpacked/Theam-main"
+          rsync -a --delete --exclude='.git/' "$RUNNER_TEMP/atyro-unpacked/Theam-main/" "$GITHUB_WORKSPACE/"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish ATYRO CLOUD v1.3.3 source"
+            git push
+          fi
