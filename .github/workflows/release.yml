@@ -19,24 +19,26 @@ jobs:
       - name: Check out the exact tested commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-      - name: Download verified build artifact
+          ref: \${{ github.event.workflow_run.head_sha }}
+      - name: Download verified build artifacts
         uses: actions/download-artifact@v4
         with:
           name: atyro-release
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
+          run-id: \${{ github.event.workflow_run.id }}
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          repository: \${{ github.repository }}
           path: release-assets
-      - name: Validate package and prepare release tag
+      - name: Validate both packages and prepare release tag
         id: meta
         shell: bash
         run: |
           set -Eeuo pipefail
           test -s release-assets/atyro.pteroext
+          test -s release-assets/atyro-legacy-v1.tar.gz
           test -s release-assets/SHA256SUMS
-          (cd release-assets && sha256sum --check SHA256SUMS)
+          (cd release-assets && sha256sum --check --strict SHA256SUMS)
           unzip -t release-assets/atyro.pteroext
+          tar -tzf release-assets/atyro-legacy-v1.tar.gz >/dev/null
           VERSION="$(node -p "require('./extension.json').version")"
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
             echo "Invalid extension.json version: $VERSION" >&2
@@ -54,10 +56,11 @@ jobs:
         if: steps.meta.outputs.skip != 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.meta.outputs.tag }}
-          target_commitish: ${{ github.event.workflow_run.head_sha }}
-          name: ATYRO CLOUD ${{ steps.meta.outputs.tag }}
+          tag_name: \${{ steps.meta.outputs.tag }}
+          target_commitish: \${{ github.event.workflow_run.head_sha }}
+          name: ATYRO CLOUD \${{ steps.meta.outputs.tag }}
           generate_release_notes: true
           files: |
             release-assets/atyro.pteroext
+            release-assets/atyro-legacy-v1.tar.gz
             release-assets/SHA256SUMS

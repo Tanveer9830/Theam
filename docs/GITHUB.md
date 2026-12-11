@@ -2,10 +2,16 @@
 
 Repository: https://github.com/Tanveer9830/Theam
 
-The `main` branch runs `.github/workflows/ci.yml` on pushes and pull requests. CI checks out Pterodactyl Panel `v2.0.0`, installs the Panel dependencies, builds the SDK test runtime, links the local SDK into the theme, then runs verification, setting type generation, typecheck, Vitest, build, extension doctor, package validation and checksum generation.
+The main CI workflow checks both supported Panel generations:
 
-A successful push to `main` uploads the verified `atyro.pteroext` and `SHA256SUMS` artifact. The release workflow consumes that exact artifact from the successful CI run and publishes a GitHub Release tagged from `extension.json`'s version (for example, `v1.1.1`). This prevents the release from packaging a different or untested commit.
+- **2.x:** builds against the official Panel 2.0 SDK, verifies manifest/CSS, generates setting types, runs TypeScript checks and tests, builds the theme, runs the extension doctor, packages `atyro.pteroext`, and checks the archive.
+- **1.x:** checks out Pterodactyl v1.15.3, runs the legacy installer, verifies both Blade integrations and the CSS asset, repeats the install to test idempotency, then uninstalls and verifies that the original templates are restored.
 
-For a later release, update the version in both `package.json` and `extension.json`, add a changelog entry, and push to `main`. The workflow will not overwrite an existing version tag.
+A successful push to main uploads a tested release artifact containing:
+- `atyro.pteroext` — native Panel 2.x extension.
+- `atyro-legacy-v1.tar.gz` — Panel 1.x CSS/Blade adapter.
+- `SHA256SUMS` — SHA-256 hashes for both installer packages.
 
-The installer defaults to `Tanveer9830/Theam` and verifies the package against `SHA256SUMS`. Set `ATYRO_REPO=owner/repo` only when installing from a fork or another repository.
+The release workflow downloads the artifact from that exact successful CI run, verifies both packages and checksums, and publishes a release named from `extension.json`'s version. It does not overwrite an existing version tag.
+
+For a later release, update the version in both `package.json` and `extension.json`, add a changelog entry, and push to main. Releases are only published after the whole CI workflow passes.

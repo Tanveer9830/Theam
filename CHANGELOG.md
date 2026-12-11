@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2
+
+- Add a separate legacy adapter for Pterodactyl 1.x instead of trying to load a 2.x extension package on the old frontend.
+- Add a safe Panel 1.x installer with backups, idempotent updates, and exact template restoration on uninstall.
+- Add a combined interactive Panel + ATYRO bootstrap that detects the installed Panel generation.
+- Add CI coverage for the latest 1.x release and package both compatibility installers.
+- Add the visible “Made by Tanveer” watermark to both theme generations.
+
 ## 1.1.1
 
 - Fix CI dependency resolution by reusing the Panel 2.0 frontend dependency tree and explicitly linking the Panel SDK.
@@ -22,3 +30,4 @@
 ## 1.0.0
 
 - Initial ATYRO CLOUD theme package.
+

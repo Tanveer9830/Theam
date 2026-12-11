@@ -1,71 +1,80 @@
-# ATYRO CLOUD — Pterodactyl 2.0 theme
+# ATYRO CLOUD — Pterodactyl theme
 
-A black-and-crimson theme built on the official Pterodactyl 2.0 theme SDK. It uses the native theme chain, theme settings, design tokens, replaceable layouts and views, and the Panel's built-in safe-mode fallback.
+A black-and-crimson hosting-panel theme with a responsive layout, branded sign-in styling, server cards, and the visible **Made by Tanveer** watermark.
 
-**Compatibility:** Pterodactyl Panel 2.0.x, PHP 8.3+, Node.js 22.12+ for source builds. It is not compatible with Pterodactyl 1.11.x.
+## Compatibility
 
-## Features
+| Panel line | Install format | Compatibility |
+|---|---|---|
+| Pterodactyl 2.x (including compatible 2.0 patch releases) | Native `.pteroext` extension | Official 2.0 SDK |
+| Pterodactyl 1.11.x–1.x | Legacy Blade + React/Tailwind CSS adapter | Tested against the supplied v1.12.3 source ZIP and CI-tested against v1.15.3 |
 
-- Black, crimson and AMOLED styling, with dark and light schemes.
-- Branded sign-in layout while retaining the Panel's native authentication form.
-- Responsive sidebar with desktop rail mode and mobile drawer.
-- Dashboard overview, server search, server cards and live CPU/RAM/disk usage when the Panel supplies it.
-- Server power controls use the Panel's own actions and permissions.
-- Admin-configurable branding, colours, effects, links and announcement text.
-- Classic theme fallback and Panel safe mode remain available.
+The two Panel generations use different frontend architectures. ATYRO therefore ships separate install formats; **do not install the 2.x `.pteroext` on 1.x**. The legacy adapter styles the existing 1.x interface and does not replace its login form, permissions, APIs, routes, or server actions.
 
-## One-command installation
+The public Pterodactyl release stream currently identifies stable 2.x as v2.0.0 and the latest 1.x line as v1.15.3. “2.0.6” is not the current official upstream release label; this theme declares compatibility with the 2.x SDK range rather than depending on a single patch label.
 
-On a working Pterodactyl 2.0 Panel host:
+## One-command Panel + theme bootstrap
+
+Run as root on Ubuntu/Debian:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/install-all.sh)
+```
+
+- If a Panel already exists at `/var/www/pterodactyl`, the script detects its generation and installs the matching ATYRO format without reinstalling the Panel.
+- If no Panel exists, it starts the community-maintained interactive Pterodactyl installer first. Select **Panel** (not Wings-only), complete the prompts, and then ATYRO installs automatically.
+- Add `--activate` to activate ATYRO immediately on 2.x. The 1.x CSS adapter applies immediately.
+- The Panel installer is community-maintained, not the official Pterodactyl project. Review its source and take a VPS backup before a fresh installation.
+
+## Install theme only
+
+### Pterodactyl 2.x
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/get.sh) /var/www/pterodactyl
 ```
 
-Add `--activate` to activate ATYRO globally. Without it, install the theme and use **Admin → Themes → Preview for me** before global activation. The installer verifies the downloaded archive against `SHA256SUMS`, validates the archive, and backs up the existing extensions directory before installation.
+Append `--activate` to make ATYRO the global theme. Otherwise, use Admin → Themes → Preview for me before activation. The installer checks the release SHA-256 checksum and backs up the existing extensions directory.
 
-A GitHub Release is published automatically only after the main-branch CI build, typecheck, tests, build, extension doctor and package validation all pass. Each release contains the exact assets `atyro.pteroext` and `SHA256SUMS`. To pin a release, set `ATYRO_TAG=v1.1.1` before the command.
+### Pterodactyl 1.x
 
-## Build from source
-
-Use a separate Pterodactyl 2.0 development checkout, not a production Panel. Install the Panel's PHP and frontend dependencies from the Panel root first:
+Download the release bundle `atyro-legacy-v1.tar.gz`, extract it, and run:
 
 ```bash
-cd /path/to/pterodactyl-panel
-composer install --no-dev --no-interaction
-npm ci
-npm run sdk:testing
+sudo bash legacy-v1/install.sh /var/www/pterodactyl
 ```
 
-Then run:
+The 1.x installer backs up the client and admin Blade templates, adds the stylesheet to both views, and can safely be run again to update the CSS. To remove it and restore the original files:
 
 ```bash
-/path/to/Theam/scripts/install-local.sh /path/to/pterodactyl-panel
+sudo bash legacy-v1/uninstall.sh /var/www/pterodactyl
 ```
 
-The source installer links the Panel's SDK and reuses the Panel's installed frontend toolchain. It does not run a second nested npm install. It generates theme setting types, runs verification, typecheck, Vitest, build and the Panel extension doctor, then swaps the source into the development Panel.
+## Features
 
-## Verification
+- Black, crimson and AMOLED styling, with dark and light schemes on 2.x.
+- Branded sign-in layout while retaining the Panel's native authentication form.
+- Responsive navigation, mobile drawer, dashboard overview and server cards on 2.x.
+- Legacy CSS styling for the 1.x React client and AdminLTE administration pages.
+- Existing Panel permissions, API calls, authentication, server controls and routes remain in control.
+- A small, non-interactive **Made by Tanveer** watermark on both generations.
 
-GitHub Actions builds against the official `pterodactyl/panel` `v2.0.0` source. It generates the SDK test runtime, links the local SDK, runs manifest/CSS verification, setting type generation, TypeScript checks, Vitest, production build, extension doctor and package/archive/checksum validation.
+## Build and verification
 
-Automated CI does not replace a real installation and manual mobile/desktop review on a disposable test Panel.
+GitHub Actions builds the native 2.x extension against the official 2.0 SDK, runs verification/typecheck/tests/build/extension doctor/archive validation, and separately installs, updates and uninstalls the 1.x adapter against the 1.x Panel source. A successful main-branch run publishes both formats and their SHA256 manifest.
+
+Automated CI is not a substitute for a manual mobile/desktop browser review on a disposable test Panel before production use.
 
 ## Recovery
 
-To return to the built-in theme:
+For 2.x, return to classic and remove the extension:
 
 ```bash
 php artisan p:theme:reset
-```
-
-To remove ATYRO after resetting the active theme:
-
-```bash
 php artisan p:extension:remove atyro
 ```
 
-Pterodactyl 2.0 safe mode (`?safe_mode=1`) bypasses extension themes for the current request.
+For 1.x, run the legacy `uninstall.sh` to restore the original Blade templates from backup.
 
 ## Repository
 

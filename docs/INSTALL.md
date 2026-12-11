@@ -1,40 +1,48 @@
 # Install
 
-ATYRO CLOUD targets Pterodactyl Panel 2.0.x. It is not a Pterodactyl 1.11.x theme.
+ATYRO CLOUD has separate installers for the two Pterodactyl frontend generations.
 
-## From a GitHub release
+## One command: Panel + theme
 
-The installer needs `curl`, PHP CLI, `sha256sum`, `unzip`, and a working Pterodactyl 2.0 installation. Node.js is not required on the production host.
+Run as root:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/install-all.sh)
+```
+
+If Panel is already installed at `/var/www/pterodactyl`, the script skips Panel setup and installs the matching theme. If no Panel is present, it starts the community-maintained interactive Pterodactyl installer, waits for that process to finish, detects the installed Panel generation, and installs the corresponding ATYRO package.
+
+This wrapper does not silently erase or replace a non-empty directory without a Panel `artisan` file. The community Panel installer is not the official Pterodactyl project; review it and take a backup before fresh installation.
+
+## Panel 2.x only
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/get.sh) /var/www/pterodactyl
 ```
 
-Add `--activate` to activate ATYRO globally. Otherwise, use **Admin → Themes → Preview for me** before activation. The installer verifies the release checksum and archive, then backs up the existing extensions directory before installation. A missing asset or checksum stops installation before the Panel is modified.
+Add `--activate` to activate globally; otherwise preview from Admin → Themes → Preview for me. The installer verifies the package checksum, validates the archive, and backs up the extensions directory.
 
-## From source (development checkout only)
+## Panel 1.x only
 
-Install Panel dependencies at the Panel root:
-
-```bash
-composer install --no-dev --no-interaction
-npm ci
-npm run sdk:testing
-```
-
-Then use:
+Extract the `atyro-legacy-v1.tar.gz` release asset and run:
 
 ```bash
-/path/to/Theam/scripts/install-local.sh /path/to/pterodactyl-panel
+sudo bash legacy-v1/install.sh /var/www/pterodactyl
 ```
 
-The script links the Panel SDK, reuses the root dependency tree, stages the source, runs checks/build/doctor, and only then replaces the development extension. It does not run nested npm install.
+The installer modifies only the client wrapper and AdminLTE layout to load the legacy stylesheet. It creates a backup first and is safe to rerun for stylesheet updates.
 
-## Recovery
+Uninstall and restore the original templates:
+
+```bash
+sudo bash legacy-v1/uninstall.sh /var/www/pterodactyl
+```
+
+## Recovery on 2.x
 
 ```bash
 php artisan p:theme:reset
 php artisan p:extension:remove atyro
 ```
 
-Pterodactyl 2.0 safe mode (`?safe_mode=1`) bypasses extension themes for the current request.
+The legacy 1.x adapter does not use the 2.x extension manager.

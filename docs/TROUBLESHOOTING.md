@@ -1,11 +1,10 @@
 # Troubleshooting
 
-- **Panel looks classic after install:** Admin → Themes, choose ATYRO CLOUD and use Preview for me or Activate. Check `php artisan p:theme:list`.
-- **Something broke the page:** add `?safe_mode=1` to the URL, then run `php artisan p:theme:reset`.
-- **Logo does not show:** upload PNG, JPEG, WebP or plain SVG in the theme settings.
-- **Colours did not change:** hard refresh (Ctrl+F5); the browser may cache the old stylesheet.
-- **Installer says no extension system:** the Panel is older than 2.0; ATYRO's extension installer requires Panel 2.0+.
-- **Installer reports 404 or missing release assets:** inspect the repository Actions tab. Main-branch CI must pass; the release workflow then publishes both `atyro.pteroext` and `SHA256SUMS`. Do not rename either asset.
-- **Checksum verification fails:** do not bypass the check. Download the package and `SHA256SUMS` from the same release again.
-- **Source build cannot resolve the SDK:** run `npm ci` and `npm run sdk:testing` from the Pterodactyl Panel root. Do not run a nested npm install in the extension.
-- **CI step fails:** inspect the failing Actions job log. A release is only published after the complete build, test, doctor and package workflow succeeds.
+- **Installer says no extension system:** the Panel is probably 1.x. Use the 1.x legacy adapter; do not try to install a `.pteroext` package on it.
+- **Legacy installer says unsupported version:** it reads the first version in the Panel changelog and supports 1.11.x through the 1.x release line. The supplied source ZIP identifies its code line as v1.12.3.
+- **Theme link is missing on 1.x:** check that `public/atyro/legacy-v1.css` exists and that the two Blade templates contain the ATYRO marker.
+- **Legacy update did not change the look:** hard refresh the browser; rerunning the 1.x installer replaces the CSS without stacking another link.
+- **Rollback on 1.x:** run `sudo bash legacy-v1/uninstall.sh /var/www/pterodactyl`. It restores the backed-up client and admin templates.
+- **2.x installer reports 404:** verify that the latest GitHub Release contains `atyro.pteroext` and `SHA256SUMS`.
+- **2.x checksum verification fails:** do not bypass the check. Download the package and checksum file from the same release again.
+- **CI failure:** check the relevant Actions job. Release publishing is blocked unless both the 2.x package checks and 1.x install/rollback tests pass.

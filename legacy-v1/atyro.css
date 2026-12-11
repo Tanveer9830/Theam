@@ -1,0 +1,327 @@
+/*
+ * ATYRO CLOUD — legacy adapter for Pterodactyl Panel 1.x.
+ * Made by Tanveer. This layer only styles the existing Panel UI; it does not replace
+ * authentication, API calls, permissions, routes, or server controls.
+ */
+:root {
+    color-scheme: dark;
+    --atyro-bg: #08090d;
+    --atyro-bg-raised: #0e0f15;
+    --atyro-surface: #15161e;
+    --atyro-surface-raised: #1c1d27;
+    --atyro-border: #292a35;
+    --atyro-text: #f4f4f6;
+    --atyro-muted: #999aa8;
+    --atyro-red: #dc2626;
+    --atyro-red-bright: #ef4444;
+    --atyro-red-deep: #991b1b;
+    --atyro-radius: 13px;
+    --atyro-shadow: 0 14px 36px rgb(0 0 0 / 28%);
+}
+
+html,
+body {
+    min-height: 100%;
+    background: var(--atyro-bg) !important;
+    color: var(--atyro-text);
+}
+
+body {
+    background-image:
+        radial-gradient(ellipse at 15% 0%, rgb(127 29 29 / 16%), transparent 42%),
+        radial-gradient(ellipse at 95% 22%, rgb(220 38 38 / 7%), transparent 35%) !important;
+    background-attachment: fixed !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+#app,
+.wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* Client application surfaces (Panel 1.x uses Tailwind utility classes). */
+#app [class~="bg-neutral-900"] { background-color: #090a0f !important; }
+#app [class~="bg-neutral-800"] { background-color: #0f1016 !important; }
+#app [class~="bg-neutral-700"] { background-color: var(--atyro-surface) !important; }
+#app [class~="bg-neutral-600"] { background-color: var(--atyro-surface-raised) !important; }
+#app [class~="bg-neutral-500"] { background-color: #292a35 !important; }
+
+#app [class~="bg-white"] {
+    background-color: #f7f7f9 !important;
+    color: #17171d !important;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: var(--atyro-radius);
+    box-shadow: var(--atyro-shadow);
+}
+
+#app [class~="text-cyan-400"],
+#app [class~="text-cyan-500"],
+#app [class~="text-cyan-600"],
+#app [class~="text-primary-400"],
+#app [class~="text-primary-500"] { color: var(--atyro-red-bright) !important; }
+
+#app [class~="bg-cyan-400"],
+#app [class~="bg-cyan-500"],
+#app [class~="bg-primary-400"],
+#app [class~="bg-primary-500"] { background-color: var(--atyro-red) !important; }
+
+#app [class~="border-cyan-400"],
+#app [class~="border-cyan-500"] { border-color: var(--atyro-red) !important; }
+
+#app [class~="text-neutral-500"],
+#app [class~="text-neutral-400"] { color: var(--atyro-muted) !important; }
+
+#app [class~="text-neutral-200"],
+#app [class~="text-neutral-100"] { color: var(--atyro-text) !important; }
+
+#app a { transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease; }
+#app a:hover { color: #fff !important; }
+#app #logo a { color: #fff !important; font-weight: 750; letter-spacing: .045em; }
+#app #logo a:hover { color: #fecaca !important; }
+#app .status-bar { box-shadow: 0 0 14px rgb(220 38 38 / 12%); }
+
+#app input:not([type="checkbox"]):not([type="radio"]),
+#app textarea,
+#app select {
+    background-color: #101117 !important;
+    color: var(--atyro-text) !important;
+    border: 1px solid var(--atyro-border) !important;
+    border-radius: 9px;
+}
+
+#app input:focus,
+#app textarea:focus,
+#app select:focus {
+    border-color: var(--atyro-red) !important;
+    box-shadow: 0 0 0 3px rgb(220 38 38 / 14%) !important;
+}
+
+#app button,
+#app [role="button"] { border-radius: 9px; }
+
+#app .rounded,
+#app .rounded-md,
+#app .rounded-lg,
+#app .rounded-xl { border-radius: var(--atyro-radius); }
+
+#app .shadow,
+#app .shadow-md,
+#app .shadow-lg { box-shadow: var(--atyro-shadow); }
+
+/* Authentication screens: retain the original React form and its security flows. */
+body.bg-neutral-900 #app {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 14px;
+}
+
+body.bg-neutral-900 #app form [class~="bg-white"] {
+    background: linear-gradient(145deg, #171820, #101117) !important;
+    color: var(--atyro-text) !important;
+    border: 1px solid var(--atyro-border);
+}
+
+body.bg-neutral-900 #app form label,
+body.bg-neutral-900 #app form p,
+body.bg-neutral-900 #app form h1,
+body.bg-neutral-900 #app form h2 { color: var(--atyro-text); }
+
+body.bg-neutral-900 #app form button[type="submit"] {
+    background: linear-gradient(135deg, var(--atyro-red), var(--atyro-red-deep)) !important;
+    color: #fff !important;
+    border: 0;
+    box-shadow: 0 8px 22px rgb(153 27 27 / 24%);
+}
+
+/* Legacy AdminLTE administrator area. */
+body.hold-transition.skin-blue {
+    background-color: var(--atyro-bg) !important;
+    color: var(--atyro-text);
+}
+
+.skin-blue .main-header .logo,
+.skin-blue .main-header .navbar,
+.skin-blue .main-header li.user-header {
+    background: #090a0f !important;
+    color: #fff !important;
+}
+
+.skin-blue .main-header .logo {
+    border-bottom: 1px solid var(--atyro-border);
+    font-weight: 800;
+    letter-spacing: .05em;
+}
+
+.skin-blue .main-header .logo:hover,
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+    background: #171820 !important;
+    color: #fff !important;
+}
+
+.skin-blue .main-header .navbar .nav > li > a { color: #d7d7df !important; }
+.skin-blue .main-header .navbar .nav > li > a:hover,
+.skin-blue .main-header .navbar .nav > li > a:focus {
+    background: #191a22 !important;
+    color: #fff !important;
+}
+
+.skin-blue .main-sidebar,
+.skin-blue .left-side {
+    background: #0b0c11 !important;
+    border-right: 1px solid var(--atyro-border);
+}
+
+.skin-blue .sidebar-menu > li.header {
+    background: #0b0c11 !important;
+    color: #777988 !important;
+    letter-spacing: .12em;
+}
+
+.skin-blue .sidebar-menu > li > a {
+    color: #b7b8c4 !important;
+    border-left: 3px solid transparent;
+}
+
+.skin-blue .sidebar-menu > li:hover > a,
+.skin-blue .sidebar-menu > li.active > a {
+    background: #19131a !important;
+    color: #fff !important;
+    border-left-color: var(--atyro-red) !important;
+}
+
+.skin-blue .sidebar-menu > li > a .fa { color: #d94a4a; }
+
+.content-wrapper,
+.right-side { background: transparent !important; }
+
+.content-header > h1,
+.content-header .breadcrumb,
+.content-header .breadcrumb a { color: var(--atyro-text) !important; }
+
+.main-footer {
+    background: #0b0c11 !important;
+    color: #9698a5 !important;
+    border-top: 1px solid var(--atyro-border) !important;
+}
+
+.box,
+.small-box,
+.info-box,
+.modal-content,
+.nav-tabs-custom,
+.callout,
+.todo-list > li {
+    background: var(--atyro-surface) !important;
+    color: var(--atyro-text) !important;
+    border: 1px solid var(--atyro-border) !important;
+    border-radius: var(--atyro-radius);
+    box-shadow: var(--atyro-shadow);
+}
+
+.box-header,
+.box-footer,
+.nav-tabs-custom > .nav-tabs,
+.modal-header,
+.modal-footer {
+    background: #101117 !important;
+    color: var(--atyro-text) !important;
+    border-color: var(--atyro-border) !important;
+}
+
+.box-title,
+.modal-title,
+.control-label,
+.form-group label { color: var(--atyro-text) !important; }
+
+.form-control,
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+    background: #101117 !important;
+    color: #f4f4f6 !important;
+    border: 1px solid var(--atyro-border) !important;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.select2-container--default.select2-container--focus .select2-selection--multiple {
+    border-color: var(--atyro-red) !important;
+    box-shadow: 0 0 0 3px rgb(220 38 38 / 14%) !important;
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > td,
+.table > tfoot > tr > td { border-color: var(--atyro-border) !important; }
+
+.table-striped > tbody > tr:nth-of-type(odd) { background: #101117 !important; }
+.table-hover > tbody > tr:hover { background: #1c151b !important; }
+
+.btn-primary,
+.btn-info,
+.label-primary,
+.bg-light-blue,
+.progress-bar,
+.skin-blue .treeview-menu > li > a:hover {
+    background-color: var(--atyro-red) !important;
+    border-color: var(--atyro-red-deep) !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-info:hover { background-color: #b91c1c !important; }
+
+.skin-blue .treeview-menu { background: #0b0c11 !important; }
+.alert,
+.callout { border-radius: 9px; }
+
+/* Watermark: decorative only and never intercepts clicks or keyboard focus. */
+body::after {
+    content: "MADE BY TANVEER";
+    position: fixed;
+    right: 14px;
+    bottom: 9px;
+    z-index: 2147483000;
+    pointer-events: none;
+    color: #c5c5cf;
+    opacity: .42;
+    font: 700 9px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 8px #000;
+}
+
+@media (max-width: 767px) {
+    #app #logo a {
+        font-size: 1.05rem;
+        padding-left: 12px;
+        padding-right: 10px;
+    }
+
+    #app form [class~="bg-white"] {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 18px !important;
+    }
+
+    .content-wrapper { min-height: calc(100vh - 100px); }
+    .content-header,
+    .content { padding-left: 12px !important; padding-right: 12px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@media print {
+    body::after { display: none !important; }
+}

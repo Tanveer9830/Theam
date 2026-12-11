@@ -1,25 +1,23 @@
 #!/usr/bin/env bash
-# ATYRO CLOUD theme for Pterodactyl 2.0: install a checksum-verified GitHub release.
+# ATYRO CLOUD extension installer for Pterodactyl 2.x.
 # Usage: bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/get.sh) /var/www/pterodactyl [--activate]
-# Optional environment: ATYRO_REPO=owner/repo, ATYRO_TAG=latest|v1.1.1,
-# ATYRO_SHA256=<expected package hash>, ATYRO_BACKUP_DIR=<backup directory>.
+# Optional: ATYRO_REPO=owner/repo, ATYRO_TAG=latest|v1.1.2, ATYRO_SHA256=<64-hex>, ATYRO_BACKUP_DIR=<directory>.
 set -Eeuo pipefail
 
-REPO="${ATYRO_REPO:-Tanveer9830/Theam}"
-TAG="${ATYRO_TAG:-latest}"
-P="${1:-/var/www/pterodactyl}"
+REPO="\${ATYRO_REPO:-Tanveer9830/Theam}"
+TAG="\${ATYRO_TAG:-latest}"
+P="\${1:-/var/www/pterodactyl}"
 [ "$#" -eq 0 ] || shift
 ACTIVATE=0
 for arg in "$@"; do [ "$arg" = "--activate" ] && ACTIVATE=1; done
 
 [[ "$REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "Invalid ATYRO_REPO: $REPO" >&2; exit 1; }
-command -v curl >/dev/null || { echo "curl is required." >&2; exit 1; }
-command -v php >/dev/null || { echo "PHP CLI is required." >&2; exit 1; }
-command -v sha256sum >/dev/null || { echo "sha256sum is required." >&2; exit 1; }
-command -v unzip >/dev/null || { echo "unzip is required to validate the theme package." >&2; exit 1; }
+for command in curl php sha256sum unzip stat tar; do
+  command -v "$command" >/dev/null || { echo "$command is required." >&2; exit 1; }
+done
 [ -f "$P/artisan" ] || { echo "Not a Pterodactyl directory: $P" >&2; exit 1; }
 [ -f "$P/app/Console/Commands/Extensions/InstallCommand.php" ] || {
-  echo "This Panel does not expose Pterodactyl 2.0's extension installer. ATYRO requires Panel 2.0+. Nothing changed." >&2
+  echo "This Panel does not expose Pterodactyl 2.x's extension installer. ATYRO .pteroext requires Panel 2.x. Nothing changed." >&2
   exit 1
 }
 
@@ -37,12 +35,11 @@ printf 'Downloading ATYRO CLOUD from %s\n' "$BASE"
 if ! curl --fail --location --silent --show-error --retry 2 --retry-delay 1 \
   "$BASE/atyro.pteroext" -o "$PACKAGE"; then
   echo "ATYRO release package was not found or could not be downloaded." >&2
-  echo "Check that $REPO has a published release containing the exact asset: atyro.pteroext" >&2
-  echo "The repository publishes releases automatically only after its main-branch CI build passes." >&2
+  echo "Check that $REPO has a published release containing atyro.pteroext." >&2
   exit 1
 fi
 
-if [ -n "${ATYRO_SHA256:-}" ]; then
+if [ -n "\${ATYRO_SHA256:-}" ]; then
   [[ "$ATYRO_SHA256" =~ ^[A-Fa-f0-9]{64}$ ]] || { echo "ATYRO_SHA256 must contain 64 hexadecimal characters." >&2; exit 1; }
   echo "$ATYRO_SHA256  $PACKAGE" | sha256sum --check --status || { echo "Checksum mismatch. Aborting." >&2; exit 1; }
 else
@@ -51,17 +48,14 @@ else
     echo "The release is missing SHA256SUMS. Refusing to install an unverifiable package." >&2
     exit 1
   fi
-  grep -Eq '^[A-Fa-f0-9]{64}[[:space:]]+atyro\.pteroext$' "$TMP/SHA256SUMS" || {
+  grep -E '^[A-Fa-f0-9]{64}[[:space:]]+atyro\.pteroext$' "$TMP/SHA256SUMS" > "$TMP/ATYRO-CHECKSUM" || {
     echo "The release SHA256SUMS file does not contain the ATYRO package checksum. Aborting." >&2
     exit 1
   }
-  (cd "$TMP" && sha256sum --check SHA256SUMS)
+  (cd "$TMP" && sha256sum --check --strict ATYRO-CHECKSUM)
 fi
 
-if ! unzip -t "$PACKAGE" >/dev/null; then
-  echo "The downloaded ATYRO package is not a valid archive. Aborting." >&2
-  exit 1
-fi
+unzip -t "$PACKAGE" >/dev/null || { echo "The downloaded ATYRO package is not a valid archive. Aborting." >&2; exit 1; }
 
 OWNER="$(stat -c '%U' "$P/artisan")"
 run() {
@@ -73,7 +67,7 @@ run() {
   fi
 }
 
-BACKUP_DIR="${ATYRO_BACKUP_DIR:-$P/storage/app/atyro-backups}"
+BACKUP_DIR="\${ATYRO_BACKUP_DIR:-$P/storage/app/atyro-backups}"
 mkdir -p "$BACKUP_DIR"
 BACKUP="$BACKUP_DIR/atyro-$(date +%Y%m%d-%H%M%S).tar.gz"
 echo "== Backing up existing extensions =="
