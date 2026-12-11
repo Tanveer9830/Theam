@@ -1,0 +1,17 @@
+/* Colour-independent tokens and the admin-driven primary. */
+:root {
+    --radius: 0.75rem;
+    --layout-sidebar-width: 16rem;
+    --layout-content-width: 80rem;
+    --primary: var(--atyro-primary, #dc2626);
+    --primary-foreground: #ffffff;
+    --accent: color-mix(in oklab, var(--primary) 80%, white);
+    --accent-foreground: #ffffff;
+    --ring: color-mix(in oklab, var(--primary) 60%, transparent);
+    --selection: color-mix(in oklab, var(--primary) 40%, transparent);
+    --selection-foreground: #ffffff;
+    --theme-color: #08090c;
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: #ffffff;
+    --scrollbar-thumb: var(--atyro-deep, #991b1b);
+}

@@ -1,0 +1,12 @@
+# File map
+- `extension.json`: id, schemes, all admin-editable settings
+- `src/theme.tsx`: registers skins and views; `src/theme.css`: imports the partials in `src/styles/`
+- `src/styles/`: tokens-*, background, grain, utility-*, auth, sidebar-rail, mobile, motion, preferences
+- `src/skins/`: one file per restyled primitive plus `index.ts`
+- `src/views/`: AppShell, AreaNav, AuthLayout, ServerGrid, ServerCard, Stats, Overview, InfoCards
+- `src/components/`: small parts used by the views (Brand, UserCard, MainNav, PowerButtons, ServerTile, Pager, UsageMeter, ...)
+- `src/hooks/`: usePersistedRail, useDrawer
+- `src/lib/`: percent, filterByName, supportLinks, formatBytes, storage
+- `src/__tests__/`: unit tests (Node-checked) and theme render tests (run by CI)
+- `scripts/`: verify-manifest, verify-css, verify-all, install-local, uninstall, rollback
+- `get.sh`: one-command installer from a GitHub release

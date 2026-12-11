@@ -1,0 +1,12 @@
+/* Icon-only sidebar on desktop. */
+/* Desktop icon rail. */
+[data-atyro-sidebar='rail'] .atyro-label {
+    @media (min-width: 64rem) {
+        display: none;
+    }
+}
+.atyro-rail .atyro-label {
+    @media (min-width: 64rem) {
+        display: none;
+    }
+}

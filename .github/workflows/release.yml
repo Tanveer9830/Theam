@@ -1,0 +1,62 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+env:
+  PANEL_REF: v2.0.0
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out theme
+        uses: actions/checkout@v4
+        with:
+          path: theme
+      - name: Check out Pterodactyl Panel
+        uses: actions/checkout@v4
+        with:
+          repository: pterodactyl/panel
+          ref: ${{ env.PANEL_REF }}
+          path: panel
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_mysql, posix, zip, bcmath, gd, curl, xml
+          tools: composer:v2
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Panel PHP and frontend dependencies; build SDK test runtime
+        working-directory: panel
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist
+          cp .env.example .env
+          php artisan key:generate --force
+          npm ci --no-audit --no-fund
+          npm run sdk:testing
+      - name: Install theme into the Panel checkout
+        run: |
+          mkdir -p panel/extensions
+          cp -a theme panel/extensions/atyro
+      - name: Typecheck, test, build, doctor and package
+        working-directory: panel/extensions/atyro
+        run: |
+          npm install --no-audit --no-fund
+          npm run types
+          npm run typecheck
+          npm test
+          npm run build
+          php ../../artisan p:extension:doctor .
+          php ../../artisan p:extension:pack . --force --output=atyro.pteroext
+          unzip -t atyro.pteroext
+          sha256sum atyro.pteroext > SHA256SUMS
+      - name: Publish release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            panel/extensions/atyro/atyro.pteroext
+            panel/extensions/atyro/SHA256SUMS

@@ -1,0 +1,13 @@
+# Fast checks that need no panel: manifest rules, CSS cross-checks, shell syntax.
+name: lint
+on: [push, pull_request]
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/verify-manifest.mjs
+      - run: node scripts/verify-css.mjs
+      - run: for f in get.sh scripts/*.sh; do bash -n "$f"; done

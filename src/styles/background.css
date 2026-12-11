@@ -1,0 +1,20 @@
+/* Page background: AMOLED base plus faint crimson ambient light. */
+/* Background: AMOLED base, faint crimson ambient light, smooth black to charcoal. */
+@layer base {
+    body {
+        background:
+            radial-gradient(62rem 34rem at 6% -8%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 62%),
+            radial-gradient(48rem 32rem at 102% 18%, color-mix(in oklab, var(--atyro-deep, #991b1b) 20%, transparent), transparent 66%),
+            radial-gradient(56rem 36rem at 48% 118%, color-mix(in oklab, var(--atyro-deep, #991b1b) 16%, transparent), transparent 62%),
+            linear-gradient(180deg, var(--background) 0%, color-mix(in oklab, var(--background) 92%, #121218) 100%);
+        background-attachment: fixed;
+    }
+    .light body {
+        background:
+            radial-gradient(56rem 30rem at 6% -8%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 62%),
+            var(--background);
+    }
+    [data-atyro-glow='false'] body {
+        background: var(--background);
+    }
+}

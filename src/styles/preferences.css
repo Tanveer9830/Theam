@@ -1,0 +1,5 @@
+/* Layout preferences from the admin settings. */
+/* Preferences from the admin settings. */
+[data-atyro-sidebar='rail'] {
+    --layout-sidebar-width: 4.75rem;
+}

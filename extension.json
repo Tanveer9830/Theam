@@ -1,0 +1,171 @@
+{
+    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "id": "atyro",
+    "type": "theme",
+    "name": "ATYRO CLOUD",
+    "version": "1.1.0",
+    "description": "Premium black and crimson theme for ATYRO CLOUD HOSTING: sidebar shell, branded sign-in, server cards with live usage, and admin-editable branding.",
+    "icon": "palette",
+    "requires": {
+        "panel": "^2.0.0-dev",
+        "sdk": ">=2.0.0 <3.0",
+        "php": "^8.3"
+    },
+    "ui": {
+        "entry": "dist/client.js"
+    },
+    "theme": {
+        "extends": "classic",
+        "stylesheet": "dist/theme.css",
+        "schemes": [
+            "dark",
+            "light"
+        ],
+        "settings": {
+            "logo": {
+                "type": "image",
+                "label": "Logo",
+                "help": "Sidebar and sign-in logo. PNG, JPEG, WebP or plain SVG.",
+                "token": "--brand-logo",
+                "tab": "Branding"
+            },
+            "loginBackground": {
+                "type": "image",
+                "label": "Sign-in background",
+                "token": "--atyro-login-bg",
+                "tab": "Branding"
+            },
+            "tagline": {
+                "type": "text",
+                "label": "Sign-in tagline",
+                "default": "Premium hosting. Built to perform.",
+                "maxLength": 80,
+                "tab": "Branding"
+            },
+            "footerText": {
+                "type": "text",
+                "label": "Footer text",
+                "default": "Powered by ATYRO CLOUD",
+                "maxLength": 120,
+                "tab": "Branding"
+            },
+            "copyrightText": {
+                "type": "text",
+                "label": "Copyright text",
+                "default": "© ATYRO CLOUD HOSTING. All rights reserved.",
+                "maxLength": 120,
+                "tab": "Branding"
+            },
+            "primaryColor": {
+                "type": "color",
+                "label": "Primary color",
+                "default": "#dc2626",
+                "token": "--atyro-primary",
+                "tab": "Colors"
+            },
+            "deepColor": {
+                "type": "color",
+                "label": "Accent (deep) color",
+                "default": "#991b1b",
+                "token": "--atyro-deep",
+                "tab": "Colors"
+            },
+            "secondaryColor": {
+                "type": "color",
+                "label": "Secondary color",
+                "default": "#0b0b0f",
+                "token": "--atyro-secondary",
+                "tab": "Colors"
+            },
+            "amoled": {
+                "type": "toggle",
+                "label": "AMOLED mode (true black in the dark scheme)",
+                "default": false,
+                "attribute": "data-atyro-amoled",
+                "tab": "Colors"
+            },
+            "glow": {
+                "type": "toggle",
+                "label": "Glow effects",
+                "default": true,
+                "attribute": "data-atyro-glow",
+                "tab": "Effects"
+            },
+            "noise": {
+                "type": "toggle",
+                "label": "Subtle film grain",
+                "default": true,
+                "attribute": "data-atyro-noise",
+                "tab": "Effects"
+            },
+            "motion": {
+                "type": "toggle",
+                "label": "Animations",
+                "default": true,
+                "attribute": "data-atyro-motion",
+                "tab": "Effects"
+            },
+            "sidebar": {
+                "type": "select",
+                "label": "Sidebar on desktop",
+                "options": {
+                    "full": "Full",
+                    "rail": "Icons only"
+                },
+                "default": "full",
+                "attribute": "data-atyro-sidebar",
+                "tab": "Effects"
+            },
+            "orderUrl": {
+                "type": "text",
+                "label": "Order / Create Server URL",
+                "maxLength": 255,
+                "tab": "Links"
+            },
+            "websiteUrl": {
+                "type": "text",
+                "label": "Website URL",
+                "maxLength": 255,
+                "tab": "Links"
+            },
+            "supportUrl": {
+                "type": "text",
+                "label": "Support URL",
+                "maxLength": 255,
+                "tab": "Links"
+            },
+            "discordUrl": {
+                "type": "text",
+                "label": "Discord invite URL",
+                "maxLength": 255,
+                "tab": "Links"
+            },
+            "supportEmail": {
+                "type": "text",
+                "label": "Support email",
+                "maxLength": 120,
+                "tab": "Links"
+            },
+            "announcementTitle": {
+                "type": "text",
+                "label": "Announcement title",
+                "default": "Welcome to ATYRO CLOUD!",
+                "maxLength": 80,
+                "tab": "Dashboard"
+            },
+            "announcementBody": {
+                "type": "text",
+                "label": "Announcement text",
+                "default": "Thank you for choosing our hosting services.",
+                "maxLength": 255,
+                "tab": "Dashboard"
+            },
+            "liveStats": {
+                "type": "toggle",
+                "label": "Live usage on server cards",
+                "default": true,
+                "tab": "Dashboard"
+            }
+        }
+    }
+}

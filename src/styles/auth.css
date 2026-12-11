@@ -1,0 +1,9 @@
+/* Sign-in page background. */
+/* Sign-in: optional background image under a dark overlay. */
+.atyro-auth {
+    background-image:
+        linear-gradient(rgb(8 9 12 / 0.78), rgb(8 9 12 / 0.92)),
+        var(--atyro-login-bg, none);
+    background-size: cover;
+    background-position: center;
+}

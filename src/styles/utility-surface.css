@@ -1,0 +1,6 @@
+/* Shared utility: atyro-surface. */
+@utility atyro-surface {
+    background-color: color-mix(in oklab, var(--card) 94%, transparent);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}

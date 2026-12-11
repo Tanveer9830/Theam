@@ -1,0 +1,9 @@
+/* Phones: no-zoom inputs and safe areas. */
+/* Phones: iOS no-zoom inputs and safe areas. */
+@media (max-width: 40rem) {
+    input, select, textarea { font-size: 16px; }
+}
+@supports (padding: max(0px)) {
+    .atyro-safe-top { padding-top: env(safe-area-inset-top); }
+    .atyro-safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}

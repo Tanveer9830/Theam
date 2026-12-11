@@ -1,0 +1,26 @@
+/* Light scheme. */
+.light {
+    --color-scheme: light;
+    --theme-color: #f4f4f6;
+    --background: #f4f4f6;
+    --foreground: #0b0b0f;
+    --card: #ffffff;
+    --card-foreground: #0b0b0f;
+    --popover: #ffffff;
+    --popover-foreground: #0b0b0f;
+    --muted: #ececf0;
+    --muted-foreground: #5b5b68;
+    --sunken: #ececf0;
+    --secondary: #ececf0;
+    --secondary-foreground: #0b0b0f;
+    --border: #dadae0;
+    --input: #ffffff;
+    --input-border: #dadae0;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #5b5b68;
+    --sidebar-accent: #ececf0;
+    --sidebar-accent-foreground: #0b0b0f;
+    --sidebar-border: #dadae0;
+    --terminal-background: #14141a;
+    --terminal-foreground: #ecedf0;
+}

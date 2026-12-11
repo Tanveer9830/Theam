@@ -1,0 +1,12 @@
+/* AMOLED toggle: true black inside the dark scheme. */
+/* AMOLED: true black in the dark scheme (admin toggle). */
+.dark[data-atyro-amoled='true'] {
+    --background: #000000;
+    --card: #0d0d11;
+    --muted: #08080b;
+    --sunken: #050507;
+    --input: #08080b;
+    --border: #1c1a20;
+    --sidebar: #000000;
+    --theme-color: #000000;
+}

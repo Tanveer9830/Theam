@@ -1,0 +1,19 @@
+/* ATYRO CLOUD HOSTING: black and crimson. Each concern lives in src/styles/. */
+@import '@pterodactyl/sdk/theme-entry.css';
+
+@import './styles/fonts-and-shadows.css';
+@import './styles/tokens-base.css';
+@import './styles/tokens-dark.css';
+@import './styles/tokens-light.css';
+@import './styles/tokens-amoled.css';
+@import './styles/preferences.css';
+@import './styles/motion.css';
+@import './styles/background.css';
+@import './styles/grain.css';
+@import './styles/utility-surface.css';
+@import './styles/utility-lift.css';
+@import './styles/utility-gradient.css';
+@import './styles/utility-hero.css';
+@import './styles/auth.css';
+@import './styles/sidebar-rail.css';
+@import './styles/mobile.css';

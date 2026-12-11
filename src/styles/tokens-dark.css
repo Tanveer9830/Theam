@@ -1,0 +1,24 @@
+/* Dark scheme (the default). */
+.dark {
+    --color-scheme: dark;
+    --background: #08090c;
+    --foreground: #ffffff;
+    --card: #16161d;
+    --card-foreground: #ffffff;
+    --popover: #1b1b24;
+    --popover-foreground: #ffffff;
+    --muted: #121218;
+    --muted-foreground: #92929e;
+    --sunken: #0e0e13;
+    --secondary: #1b1b24;
+    --secondary-foreground: #ffffff;
+    --border: #26232a;
+    --input: #121218;
+    --input-border: #26232a;
+    --sidebar: linear-gradient(180deg, #08090c, #0b0b0f);
+    --sidebar-foreground: #92929e;
+    --sidebar-accent: #121218;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #26232a;
+    --terminal-background: #050507;
+}
