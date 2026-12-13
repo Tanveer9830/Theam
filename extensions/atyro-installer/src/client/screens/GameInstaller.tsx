@@ -1,6 +1,6 @@
 import { useCurrentServerRequired, useServerPermission, http, httpErrorToHuman } from '@pterodactyl/sdk';
 import { useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
-import { ensureDirectory, hasDirectory, hasFile, listDirectory, pathJoin, uploadToPanel } from '../lib/panel-files';
+import { ensureDirectory, hasDirectory, hasFile, listDirectory, uploadToPanel } from '../lib/panel-files';
 import { inspectFiveMZip, type ZipInspection } from '../lib/inspect-fivem-zip';
 import './GameInstaller.css';
 
