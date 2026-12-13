@@ -249,6 +249,7 @@ table { width: 100%; border-collapse: collapse; text-align: left; white-space: n
   .topbar-left { min-width:0; flex:1; }
   .topbar-right { flex:none; }
   .breadcrumb { min-width:0; overflow:hidden; font-size:11px; }
+  .breadcrumb > span,.breadcrumb > b { display:none; }
   .breadcrumb strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .content { padding:16px max(14px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); }
   .preview-banner { align-items:flex-start; padding:11px; }
@@ -289,7 +290,6 @@ table { width: 100%; border-collapse: collapse; text-align: left; white-space: n
   .topbar-right { gap:5px; }
   .topbar-left { gap:2px; }
   .breadcrumb { gap:4px; }
-  .breadcrumb > span,.breadcrumb > b { display:none; }
   .role-switch { gap:1px; padding:2px; }
   .role-switch button { padding:5px 6px; font-size:9px; }
   .top-avatar { width:34px; height:34px; }
