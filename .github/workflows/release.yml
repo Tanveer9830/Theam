@@ -34,11 +34,15 @@ jobs:
         run: |
           set -Eeuo pipefail
           test -s release-assets/atyro.pteroext
+          test -s release-assets/atyro-installer.pteroext
           test -s release-assets/atyro-legacy-v1.tar.gz
+          test -s release-assets/atyro-theme-installer.tar.gz
           test -s release-assets/SHA256SUMS
           (cd release-assets && sha256sum --check --strict SHA256SUMS)
           unzip -t release-assets/atyro.pteroext
+          unzip -t release-assets/atyro-installer.pteroext
           tar -tzf release-assets/atyro-legacy-v1.tar.gz >/dev/null
+          tar -tzf release-assets/atyro-theme-installer.tar.gz >/dev/null
           VERSION="$(node -p "require('./extension.json').version")"
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
             echo "Invalid extension.json version: $VERSION" >&2
@@ -63,4 +67,6 @@ jobs:
           files: |
             release-assets/atyro.pteroext
             release-assets/atyro-legacy-v1.tar.gz
+            release-assets/atyro-theme-installer.tar.gz
+            release-assets/atyro-installer.pteroext
             release-assets/SHA256SUMS

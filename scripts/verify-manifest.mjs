@@ -2,6 +2,7 @@
 // Checks extension.json against the panel's own rules for theme settings (app/Services/Themes/ThemeSetting.php).
 // Usage: node scripts/verify-manifest.mjs [path/to/extension.json]
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const KEY = /^[a-zA-Z][a-zA-Z0-9_]{0,47}$/;
 const TOKEN = /^--[a-zA-Z][a-zA-Z0-9-]{0,62}$/;
@@ -10,7 +11,7 @@ const OPTION = /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/;
 const TYPES = ['color', 'select', 'toggle', 'number', 'text', 'image'];
 const ALLOWED = ['type', 'label', 'default', 'help', 'tab', 'token', 'attribute', 'options', 'min', 'max', 'step', 'unit', 'maxLength'];
 
-const path = process.argv[2] ?? new URL('../extension.json', import.meta.url).pathname;
+const path = process.argv[2] ?? fileURLToPath(new URL('../extension.json', import.meta.url));
 const m = JSON.parse(readFileSync(path, 'utf8'));
 const errors = [];
 const err = (msg) => errors.push(msg);

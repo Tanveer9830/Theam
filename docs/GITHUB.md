@@ -1,17 +1,17 @@
-# GitHub and releases
+# GitHub releases and compatibility checks
 
-Repository: https://github.com/Tanveer9830/Theam
+The CI workflow builds the native extension against Pterodactyl v2.0.0 and checks the legacy adapter against v1.11.11 and v1.12.3. It verifies the manifest and CSS, generates extension types, runs TypeScript checks and tests, builds and packages the native theme, then runs legacy install, repeated install, and uninstall checks on both 1.x source snapshots.
 
-The main CI workflow checks both supported Panel generations:
+A successful main-branch CI run uploads these release artifacts:
 
-- **2.x:** builds against the official Panel 2.0 SDK, verifies manifest/CSS, generates setting types, runs TypeScript checks and tests, builds the theme, runs the extension doctor, packages `atyro.pteroext`, and checks the archive.
-- **1.x:** checks out Pterodactyl v1.15.3, runs the legacy installer, verifies both Blade integrations and the CSS asset, repeats the install to test idempotency, then uninstalls and verifies that the original templates are restored.
+- `atyro.pteroext` — native Pterodactyl 2.0.0 extension.
+- `atyro-legacy-v1.tar.gz` — legacy CSS/Blade adapter.
+- `atyro-installer.pteroext` — optional game add-on extension for Paper Minecraft and FiveM resource ZIPs.
+- `atyro-theme-installer.tar.gz` — local, interactive theme installer and recovery scripts.
+- `SHA256SUMS` — SHA-256 values for the packages.
 
-A successful push to main uploads a tested release artifact containing:
-- `atyro.pteroext` — native Panel 2.x extension.
-- `atyro-legacy-v1.tar.gz` — Panel 1.x CSS/Blade adapter.
-- `SHA256SUMS` — SHA-256 hashes for both installer packages.
+The release workflow verifies these files and publishes them under the version from `extension.json`. It does not overwrite an existing tag. The checksum list is distributed beside the artifacts and does not independently prove who published them.
 
-The release workflow downloads the artifact from that exact successful CI run, verifies both packages and checksums, and publishes a release named from `extension.json`'s version. It does not overwrite an existing version tag.
+The separate public preview deploys to `https://tanveer9830.github.io/Theam/preview/` when the preview or its workflow changes on `main` or the current review branch. Its controls are static examples; they do not connect to a Panel.
 
-For a later release, update the version in both `package.json` and `extension.json`, add a changelog entry, and push to main. Releases are only published after the whole CI workflow passes.
+The PDF project brief asks for Pterodactyl 2.0.6. The official release list currently shows v2.0.0 as the stable 2.x release; ATYRO does not claim 2.0.6 support until an official release exists and CI verifies it.

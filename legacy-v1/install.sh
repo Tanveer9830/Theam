@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# ATYRO CLOUD legacy installer for Pterodactyl Panel 1.11.x–1.x.
+# ATYRO CLOUD legacy installer for verified Pterodactyl Panel 1.11.11 and 1.12.3.
 # Usage: sudo bash install.sh /var/www/pterodactyl
 set -Eeuo pipefail
+printf '%s\n' '  /\_/\\' ' / ATYRO \\' '/ CLOUD   \' '────────────' '' 'ATYRO CLOUD' 'MADE BY TANVEER'
 
 PANEL_DIR="${1:-/var/www/pterodactyl}"
 DRY_RUN=0
@@ -37,13 +38,15 @@ if [ -f "$PANEL_DIR/app/Console/Commands/Extensions/InstallCommand.php" ]; then
     exit 1
 fi
 
-CHANGELOG_VERSION="$(sed -nE '/^## v1\.[0-9]+\.[0-9]+$/ { s/^## v//; p; q; }' "$PANEL_DIR/CHANGELOG.md" 2>/dev/null || true)"
-PANEL_VERSION="${ATYRO_PANEL_VERSION:-$CHANGELOG_VERSION}"
-if [ -z "$PANEL_VERSION" ] || ! php -r 'exit(version_compare($argv[1], "1.11.0", ">=") && version_compare($argv[1], "2.0.0", "<") ? 0 : 1);' "$PANEL_VERSION"; then
-    echo "Unsupported or unknown Panel version: ${PANEL_VERSION:-unknown}. ATYRO legacy theme supports Pterodactyl 1.11.x–1.x." >&2
-    echo "The provided source archive identifies its 1.12.3 code line; this adapter is also CI-tested against the current 1.x release." >&2
+PANEL_VERSION="$(sed -nE '/^## v[0-9]+\.[0-9]+\.[0-9]+$/ { s/^## v//; p; q; }' "$PANEL_DIR/CHANGELOG.md" 2>/dev/null || true)"
+case "$PANEL_VERSION" in
+    1.11.11|1.12.3) ;;
+    *)
+    echo "Unsupported or unknown Panel version: ${PANEL_VERSION:-unknown}." >&2
+    echo "Verified legacy targets are 1.11.11 and 1.12.3. No files were changed." >&2
     exit 1
-fi
+    ;;
+esac
 
 CSS_SOURCE="$SCRIPT_DIR/atyro.css"
 PATCHER="$SCRIPT_DIR/patch-views.php"
@@ -64,6 +67,22 @@ if [ "$DRY_RUN" -eq 1 ]; then
     echo "Admin template: $ADMIN"
     echo "Stylesheet destination: $ASSET"
     exit 0
+fi
+
+if [ "${ATYRO_CONFIRMED:-0}" != 1 ]; then
+    printf '\nINSTALLATION SUMMARY\nProduct: ATYRO CLOUD\nCreator: TANVEER\nPanel version: %s\nTheme package: legacy-v1\nBackup: enabled\n' "$PANEL_VERSION"
+    if [ -t 0 ]; then
+        printf 'Press Enter to install, or Escape to cancel. '
+        IFS= read -r -s -n 1 confirmation || confirmation=''
+        printf '\n'
+        if [ -n "$confirmation" ] && [ "$confirmation" != $'\n' ] && [ "$confirmation" != $'\r' ]; then
+            echo "Installation cancelled. No Panel files were changed."
+            exit 0
+        fi
+    elif [ "${ATYRO_YES:-0}" != 1 ]; then
+        echo "Non-interactive installation requires ATYRO_YES=1 after reviewing the summary." >&2
+        exit 2
+    fi
 fi
 
 mkdir -p "$PANEL_DIR/storage/app" "$ASSET_DIR"
@@ -113,6 +132,10 @@ trap restore_on_error EXIT
 
 install -m 0644 "$CSS_SOURCE" "$ASSET"
 php "$PATCHER" "$WRAPPER" "$ADMIN"
+if ! grep -Fq "$MARKER" "$WRAPPER" || ! grep -Fq "$MARKER" "$ADMIN" || [ ! -s "$ASSET" ]; then
+    echo "Post-install verification failed; restoring the original templates and asset." >&2
+    false
+fi
 printf '%s\n' "$BACKUP_DIR" > "$STATE"
 chmod 0600 "$STATE"
 if [ -f "$PANEL_DIR/vendor/autoload.php" ]; then

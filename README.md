@@ -1,100 +1,88 @@
-# ATYRO CLOUD — Pterodactyl theme
+# ATYRO CLOUD
 
-A black-and-crimson hosting-panel theme with responsive layouts, branded sign-in styling, server cards, and the visible **Made by Tanveer** watermark.
+ATYRO CLOUD is a black-and-crimson theme for Pterodactyl. It styles the Panel's existing interface and leaves authentication, permissions, routes, APIs, and server controls with Pterodactyl.
 
-## Live browser preview
+The theme keeps the exact creator credit **MADE BY TANVEER**. It does not replace the Panel with a separate client or admin system.
 
-Open the [ATYRO browser preview](https://tanveer9830.github.io/Theam/preview/) on your phone or desktop. It includes an interactive **Client view / Admin view** switch and requires no Pterodactyl installation.
+## Browser preview
 
-To enable it, turn on **Settings → Pages** for this repository and select the `main` branch with the `/ (root)` folder. GitHub Pages may take a few minutes to publish after enabling.
+Open the [ATYRO CLOUD preview](https://tanveer9830.github.io/Theam/preview/) on desktop or mobile. Switch between Client and Admin, browse the sample server list, and review the console and node layouts.
 
-The preview is a standalone visual mockup; its buttons do not connect to a live Panel or perform real server actions.
+The preview is self-contained and uses fictional names, addresses, status, and metrics. Its buttons demonstrate the interface only; no request is sent to Pterodactyl. The actual theme continues to use the Panel's APIs and permission checks.
 
-## Compatibility
+## Verified compatibility
 
-| Panel line | Install format | Compatibility |
+| Pterodactyl release | ATYRO format | Verification |
 |---|---|---|
-| Pterodactyl 2.x | Native `.pteroext` extension | Official 2.0 SDK |
-| Pterodactyl 1.11.x–1.x | Legacy Blade + React/Tailwind CSS adapter | Version-checked legacy adapter |
+| 1.11.11 | Legacy Blade/CSS adapter | CI install, repeat install, and uninstall |
+| 1.12.3 | Legacy Blade/CSS adapter | CI install, repeat install, and uninstall |
+| 2.0.0 | Native `.pteroext` theme | SDK build, type checks, tests, doctor, and package checks in CI |
 
-The two Panel generations use different frontend architectures. ATYRO ships separate install formats; do not install the 2.x `.pteroext` on 1.x. The legacy adapter styles existing 1.x client and admin views without replacing authentication, permissions, APIs, routes, or server actions.
+The installer checks the Panel's own `CHANGELOG.md` and refuses versions outside this matrix. The project brief names 2.0.6, but the [official Pterodactyl releases](https://github.com/pterodactyl/panel/releases) currently list 2.0.0 as the stable 2.x release. ATYRO does not claim or install support for 2.0.6.
 
-## One-command install: Panel + ATYRO
+## Install on an existing Panel
 
-Run on a supported Ubuntu/Debian VPS as root:
-
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/install.sh)
-```
-
-The menu-free bootstrap:
-- Detects an existing Panel at `/var/www/pterodactyl` and skips Panel installation.
-- If no Panel exists, starts the community-maintained interactive Pterodactyl installer. Choose **Panel**, not Wings-only, and complete its prompts.
-- Detects the installed Panel generation and installs the matching ATYRO format after Panel setup finishes.
-- Refuses to overwrite a non-empty Panel directory that has no `artisan` file.
-
-Add `--activate` to activate ATYRO globally on supported 2.x installations. The 1.x adapter applies its stylesheet to the client and AdminLTE views.
-
-**Important:** the fresh Panel setup uses the community-maintained `pterodactyl-installer.se` script, not an official Pterodactyl installer. Review that project's current source and take a VPS snapshot/backup before running. Do not use Codespaces or a restricted container as a production Panel host: database and system-service installation needs a real supported server.
-
-## Theme only
-
-For 2.x:
+Download the installer bundle and its checksum from the [latest GitHub release](https://github.com/Tanveer9830/Theam/releases/latest). Check the bundle, extract it, then run the local installer from the extracted directory:
 
 ```bash
-sudo bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/get.sh) /var/www/pterodactyl
+sha256sum --check --ignore-missing SHA256SUMS
+sudo bash install.sh --panel-dir /var/www/pterodactyl
 ```
 
-For 1.x, use the `atyro-legacy-v1.tar.gz` asset from the latest GitHub Release and run `legacy-v1/install.sh` from the extracted bundle.
+The installer shows a keyboard-driven menu, detects the exact Panel version, presents the matching package and backup location, and waits for confirmation before changing files. It installs the theme only; install Pterodactyl separately. Unknown versions stop before modification.
 
-## Update theme
-
-Update the theme without reinstalling the Panel:
+For automation, provide both flags and the target directory:
 
 ```bash
-sudo bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/update.sh)
+sudo bash install.sh --panel-dir /var/www/pterodactyl --non-interactive --yes
 ```
 
-Optional custom Panel directory:
+The same release bundle contains `get.sh` for a native 2.0.0 install and `legacy-v1/install.sh` for the two verified 1.x releases. Prefer the root `install.sh` so version detection and the summary run first.
+
+## Install the game add-on extension
+
+The optional installer is a separate extension for the CI-verified Pterodactyl 2.0 release; it is not included in the theme installer flow. Download `atyro-installer.pteroext` from the [latest release](https://github.com/Tanveer9830/Theam/releases/latest), verify it with the release `SHA256SUMS`, place it somewhere readable by the Panel account, then install it from the Panel directory:
 
 ```bash
-sudo bash update.sh /path/to/pterodactyl
+sha256sum --check --ignore-missing SHA256SUMS
+sudo -u www-data php artisan p:extension:install /path/to/atyro-installer.pteroext --enable
 ```
 
-The updater detects Panel 1.x/2.x, verifies release checksums for the 1.x adapter, and uses the existing generation-specific installer. Existing install backups are retained by the installers.
+Replace `www-data` with the account that owns the Panel installation. The server navigation will show **Add-ons** and the console will show an installer link. Users need file read and file create permission for the install flow; FiveM ZIP extraction also requires file archive permission.
 
-## Uninstall / recovery
+Minecraft starts with LuckPerms, EssentialsX, and ViaVersion from Modrinth. Select a loader and exact Minecraft version first. The extension checks the downloaded JAR against the catalog SHA-512 and does not overwrite an existing file or auto-install dependencies. FiveM imports a trusted ZIP containing one resource folder and its manifest into `/resources/[atyro]`; review the files and add the displayed `ensure` line to `server.cfg` yourself. Check creator licensing and dependencies before use.
 
-For 1.x:
+## Update and recover
+
+Extract and verify the current installer bundle, then run:
 
 ```bash
-sudo bash legacy-v1/uninstall.sh /var/www/pterodactyl
+sudo bash update.sh /var/www/pterodactyl
 ```
 
-For 2.x:
+The 2.x installer retains a private ATYRO-only backup under `storage/app/atyro-backups`, checks the package before install, and verifies that ATYRO is enabled afterward. Pterodactyl also restores the previous extension if its install or activation fails.
+
+To restore the ATYRO state captured by the installer:
 
 ```bash
-cd /var/www/pterodactyl
-php artisan p:theme:reset
-php artisan p:extension:remove atyro
+sudo bash scripts/rollback.sh /var/www/pterodactyl /path/to/atyro-backups/atyro-XXXXXXXX.tar.gz
 ```
+
+The rollback restores only ATYRO and preserves unrelated extensions. On 1.x, use `sudo bash legacy-v1/uninstall.sh /var/www/pterodactyl` to restore the saved Blade templates and stylesheet.
 
 ## Features
 
-- Black, crimson and AMOLED styling, with dark and light schemes on 2.x.
-- Branded sign-in layout while retaining native Panel authentication.
-- Responsive navigation, mobile drawer, dashboard overview and server cards on 2.x.
-- Legacy CSS styling for the 1.x React client and AdminLTE administration pages.
-- Existing Panel permissions, API calls, authentication, server controls and routes remain in control.
-- Admin-editable branding settings on 2.x.
-- **Made by Tanveer** watermark.
+- Responsive client dashboard, navigation, server cards, and sign-in styling.
+- Native Panel theme settings for branding, color schemes, and presentation.
+- Legacy stylesheet adapter for the tested 1.x releases.
+- Panel-owned authentication, APIs, console, file operations, and authorization.
+- Separate Panel 2.x game add-on extension with a verified Modrinth Paper catalog and a FiveM resource ZIP importer.
+- Standalone client/admin and add-on preview with sample content clearly labelled.
 
-## Build and verification
+## Build and checks
 
-GitHub Actions builds the native 2.x extension against the official 2.0 SDK and separately tests installation/update/uninstall of the 1.x adapter against the Pterodactyl 1.x source. A successful main-branch CI run publishes both release formats and SHA256 checksums.
+The CI workflow checks the native theme and game add-on extensions against Pterodactyl 2.0.0 and the legacy adapter independently against 1.11.11 and 1.12.3. A CI release contains both `.pteroext` packages, the legacy adapter, the theme installer bundle, and `SHA256SUMS`.
 
-A CI pass is not a substitute for a manual browser review on a disposable test Panel.
+A checksum downloaded from the same release confirms the files match that release's checksum list; it is not an independent signature of the publisher. Review the release and source before running installer code as root.
 
-## Repository
-
-https://github.com/Tanveer9830/Theam
+See [installation](docs/INSTALL.md), [updating](docs/UPDATING.md), [security](docs/SECURITY.md), and [development checks](docs/DEV_TEST.md) for details.

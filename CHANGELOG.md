@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.4
+
+- Add a separate Pterodactyl 2.x game add-on installer for Modrinth Paper plugins and FiveM resource ZIPs.
+- Verify Minecraft JAR hashes, enforce Panel file permissions, avoid overwrites, and leave FiveM startup configuration for server owners to review.
+- Add the Add-ons view to the static preview, publish it through GitHub Pages, and include a separate extension package in CI releases.
+- Update the legacy adapter cache version and use an ATYRO-only theme removal script.
+
+## 1.1.3
+
+- Replace the remote full-Panel bootstrap with a local, keyboard-driven theme installer for verified Panel versions.
+- Add exact compatibility checks and CI coverage for Pterodactyl 1.11.11, 1.12.3, and 2.0.0; document that 2.0.6 is not an available verified target.
+- Add post-install checks and ATYRO-only backup/rollback for the native extension.
+- Package and checksum the installer bundle with each release.
+- Rebuild the browser preview with client, admin, server, console, activity, and node views; mark all sample content and preview-only actions.
+
 ## 1.1.2
 
 - Add a separate legacy adapter for Pterodactyl 1.x instead of trying to load a 2.x extension package on the old frontend.

@@ -1,0 +1,33 @@
+{
+  "id": "atyro-installer",
+  "name": "ATYRO Game Add-ons",
+  "version": "1.0.0",
+  "author": "Tanveer",
+  "description": "Install Paper-compatible Minecraft plugins from Modrinth and import trusted FiveM resource archives into servers you manage.",
+  "icon": "puzzle",
+  "provider": "Atyro\\Installer\\InstallerProvider",
+  "autoload": {
+    "Atyro\\Installer\\": "src/"
+  },
+  "requires": {
+    "panel": "^2.0.0-dev",
+    "sdk": ">=2.0.0 <3.0",
+    "php": "^8.3"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "screens": [
+      {
+        "id": "game-installer",
+        "area": "server",
+        "path": "add-ons",
+        "nav": {
+          "label": "Add-ons",
+          "icon": "puzzle",
+          "order": 50
+        },
+        "permission": ["file.create", "file.read", "file.archive"]
+      }
+    ]
+  }
+}
