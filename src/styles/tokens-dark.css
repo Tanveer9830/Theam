@@ -1,24 +1,24 @@
 /* Dark scheme (the default). */
 .dark {
     --color-scheme: dark;
-    --background: #08090c;
+    --background: #08090f;
     --foreground: #ffffff;
-    --card: #16161d;
+    --card: #12131b;
     --card-foreground: #ffffff;
-    --popover: #1b1b24;
+    --popover: #171823;
     --popover-foreground: #ffffff;
-    --muted: #121218;
+    --muted: #11121a;
     --muted-foreground: #92929e;
-    --sunken: #0e0e13;
-    --secondary: #1b1b24;
+    --sunken: #0c0d14;
+    --secondary: #191a24;
     --secondary-foreground: #ffffff;
-    --border: #26232a;
-    --input: #121218;
-    --input-border: #26232a;
-    --sidebar: linear-gradient(180deg, #08090c, #0b0b0f);
+    --border: #292835;
+    --input: #11121a;
+    --input-border: #292835;
+    --sidebar: linear-gradient(180deg, #090a11, #0b0b12);
     --sidebar-foreground: #92929e;
-    --sidebar-accent: #121218;
+    --sidebar-accent: #15151f;
     --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: #26232a;
+    --sidebar-border: #292835;
     --terminal-background: #050507;
 }

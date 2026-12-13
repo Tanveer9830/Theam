@@ -1,12 +1,14 @@
 # ATYRO CLOUD
 
-ATYRO CLOUD is a black-and-crimson theme for Pterodactyl. It styles the Panel's existing interface and leaves authentication, permissions, routes, APIs, and server controls with Pterodactyl.
+ATYRO CLOUD is an original graphite-and-crimson theme for Pterodactyl, with a restrained starfield and soft nebula colour in the dark interface. Red remains the action colour, so the space treatment stays quiet and readable. It styles the Panel's existing interface and leaves authentication, permissions, routes, APIs, and server controls with Pterodactyl.
 
 The theme keeps the exact creator credit **MADE BY TANVEER**. It does not replace the Panel with a separate client or admin system.
 
 ## Browser preview
 
 Open the [ATYRO CLOUD preview](https://tanveer9830.github.io/Theam/preview/) on desktop or mobile. Switch between Client and Admin, browse the sample server list, and review the console and node layouts.
+
+The interface reflows for narrow phones, tablets, laptops, and large desktop screens. It uses system font fallbacks and includes touch-sized controls, iOS safe-area spacing, and input sizing that avoids Safari's automatic zoom on focus.
 
 The preview is self-contained and uses fictional names, addresses, status, and metrics. Its buttons demonstrate the interface only; no request is sent to Pterodactyl. The actual theme continues to use the Panel's APIs and permission checks.
 
@@ -50,6 +52,8 @@ sudo -u www-data php artisan p:extension:install /path/to/atyro-installer.pteroe
 
 Replace `www-data` with the account that owns the Panel installation. The server navigation will show **Add-ons** and the console will show an installer link. Users need file read and file create permission for the install flow; FiveM ZIP extraction also requires file archive permission.
 
+The extension package carries its own ATYRO game icon, shown on the Panel's extension card and in the installer screen.
+
 Minecraft starts with LuckPerms, EssentialsX, and ViaVersion from Modrinth. Select a loader and exact Minecraft version first. The extension checks the downloaded JAR against the catalog SHA-512 and does not overwrite an existing file or auto-install dependencies. FiveM imports a trusted ZIP containing one resource folder and its manifest into `/resources/[atyro]`; review the files and add the displayed `ensure` line to `server.cfg` yourself. Check creator licensing and dependencies before use.
 
 ## Update and recover
@@ -73,6 +77,7 @@ The rollback restores only ATYRO and preserves unrelated extensions. On 1.x, use
 ## Features
 
 - Responsive client dashboard, navigation, server cards, and sign-in styling.
+- Original celestial background treatment with a subtle starfield and custom orbital artwork.
 - Native Panel theme settings for branding, color schemes, and presentation.
 - Legacy stylesheet adapter for the tested 1.x releases.
 - Panel-owned authentication, APIs, console, file operations, and authorization.
@@ -86,3 +91,7 @@ The CI workflow checks the native theme and game add-on extensions against Ptero
 A checksum downloaded from the same release confirms the files match that release's checksum list; it is not an independent signature of the publisher. Review the release and source before running installer code as root.
 
 See [installation](docs/INSTALL.md), [updating](docs/UPDATING.md), [security](docs/SECURITY.md), and [development checks](docs/DEV_TEST.md) for details.
+
+## License
+
+Original ATYRO CLOUD project code and documentation are released under the [MIT License](LICENSE). Third-party packages, icons, Pterodactyl marks, and game add-on resources keep their own license terms; see [license notes](LICENSE-NOTES.md) before redistributing a bundle.

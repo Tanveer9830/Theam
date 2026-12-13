@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "Tanveer",
   "description": "Install Paper-compatible Minecraft plugins from Modrinth and import trusted FiveM resource archives into servers you manage.",
-  "icon": "puzzle",
+  "icon": "icon.png",
   "provider": "Atyro\\Installer\\InstallerProvider",
   "autoload": {
     "Atyro\\Installer\\": "src/"

@@ -2,6 +2,8 @@
 
 This optional extension for the CI-verified Pterodactyl 2.0 release adds an **Add-ons** page to server navigation and a shortcut below the server console. It installs Paper-family Minecraft plugins and imports one FiveM resource ZIP through the signed Pterodactyl file API.
 
+The extension package includes a custom ATYRO game mark (`icon.png`) for the Panel's extension listing. The installer screen and public preview use the same image.
+
 ## Install
 
 Download `atyro-installer.pteroext` and `SHA256SUMS` from the [ATYRO release page](https://github.com/Tanveer9830/Theam/releases/latest). Verify the checksum, then run from the Panel directory as its service account:

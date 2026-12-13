@@ -1,0 +1,47 @@
+/* A quiet starfield and a restrained crimson-violet nebula. Actions stay crimson. */
+@layer base {
+    .dark body {
+        background:
+            radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, 0.32) 0 55%, transparent 62%),
+            radial-gradient(1px 1px at 130px 92px, rgba(215, 204, 255, 0.26) 0 50%, transparent 60%),
+            radial-gradient(1.2px 1.2px at 72px 166px, rgba(255, 224, 225, 0.2) 0 50%, transparent 60%),
+            radial-gradient(55rem 30rem at 6% -8%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 62%),
+            radial-gradient(48rem 32rem at 102% 18%, color-mix(in oklab, #8277eb 11%, transparent), transparent 66%),
+            radial-gradient(56rem 36rem at 48% 118%, color-mix(in oklab, var(--atyro-deep, #991b1b) 12%, transparent), transparent 62%),
+            linear-gradient(180deg, var(--background) 0%, color-mix(in oklab, var(--background) 94%, #141522) 100%);
+        background-size:
+            218px 214px,
+            291px 277px,
+            361px 337px,
+            auto,
+            auto,
+            auto,
+            auto;
+        background-attachment: fixed;
+    }
+
+    .light body {
+        background:
+            radial-gradient(56rem 30rem at 6% -8%, color-mix(in oklab, var(--primary) 8%, transparent), transparent 62%),
+            radial-gradient(48rem 32rem at 100% 12%, color-mix(in oklab, #8277eb 6%, transparent), transparent 66%),
+            var(--background);
+    }
+
+    /* The glow toggle removes the colour clouds but leaves the low-contrast stars. */
+    [data-atyro-glow='false'] .dark body {
+        background:
+            radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, 0.32) 0 55%, transparent 62%),
+            radial-gradient(1px 1px at 130px 92px, rgba(215, 204, 255, 0.26) 0 50%, transparent 60%),
+            radial-gradient(1.2px 1.2px at 72px 166px, rgba(255, 224, 225, 0.2) 0 50%, transparent 60%),
+            var(--background);
+        background-size: 218px 214px, 291px 277px, 361px 337px, auto;
+        background-attachment: fixed;
+    }
+
+    @media (max-width: 790px) {
+        .dark body,
+        [data-atyro-glow='false'] .dark body {
+            background-attachment: scroll;
+        }
+    }
+}

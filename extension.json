@@ -4,7 +4,7 @@
     "type": "theme",
     "name": "ATYRO CLOUD",
     "version": "1.1.4",
-    "description": "Premium black and crimson theme for ATYRO CLOUD HOSTING: sidebar shell, branded sign-in, server cards with live usage, and admin-editable branding.",
+    "description": "An original graphite and crimson Pterodactyl theme with a quiet starfield, thoughtful client and admin layouts, and editable branding.",
     "icon": "palette",
     "requires": {
         "panel": "^2.0.0-dev",
