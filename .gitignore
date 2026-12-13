@@ -1,4 +1,6 @@
 /dist/
 /node_modules/
 /vendor/
+/extensions/atyro-installer/node_modules/
+/extensions/atyro-installer/dist/
 *.pteroext

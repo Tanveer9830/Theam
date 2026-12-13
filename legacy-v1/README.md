@@ -1,25 +1,22 @@
 # ATYRO CLOUD — Pterodactyl 1.x adapter
 
-This compatibility adapter styles the legacy Pterodactyl 1.x interface. It intentionally uses CSS over the existing Blade layouts and React/Tailwind UI; it does not try to load a Pterodactyl 2.x .pteroext package on 1.x.
+The legacy adapter styles the existing Pterodactyl 1.x Blade layouts and React/Tailwind interface. It does not load the native 2.x extension or replace Panel authentication, permissions, APIs, routes, or server actions.
 
-- Target: Pterodactyl 1.11.x–1.x; verified against the supplied source ZIP's v1.12.3 changelog and CI-tested against official v1.15.3.
-- Client/auth layout: resources/views/templates/wrapper.blade.php.
-- AdminLTE layout: resources/views/layouts/admin.blade.php.
-- Asset: public/atyro/legacy-v1.css.
-- The installer backs up both Blade templates and any previous stylesheet before patching.
-- Re-running the installer updates the stylesheet without stacking duplicate stylesheet tags.
-- Uninstall restores the original templates and asset from the saved backup.
+Verified targets are Pterodactyl 1.11.11 and 1.15.3. CI installs the adapter, repeats the install to check idempotency, then uninstalls it and verifies the original templates are restored. Other 1.x releases are not in the current compatibility matrix.
 
-Install:
+The adapter backs up the client and admin Blade files and any previous ATYRO stylesheet before patching. The state file points into a managed backup directory; the uninstaller refuses to restore a path outside it.
+
+Prefer the version-detecting installer from the release bundle:
+
+```bash
+sudo bash install.sh --panel-dir /var/www/pterodactyl
+```
+
+The generation-specific installer is available for reviewed manual recovery:
 
 ```bash
 sudo bash legacy-v1/install.sh /var/www/pterodactyl
-```
-
-Uninstall:
-
-```bash
 sudo bash legacy-v1/uninstall.sh /var/www/pterodactyl
 ```
 
-The visible watermark says **Made by Tanveer**. Login, permissions, API calls, server actions and routes remain the Panel's own implementation.
+The stylesheet carries the exact credit **MADE BY TANVEER**. Existing Panel security and backend behavior remain in control.

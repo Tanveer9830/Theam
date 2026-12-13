@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
-# ATYRO CLOUD entry point. Installs Pterodactyl if missing, then ATYRO.
-# Usage: sudo bash install.sh [--activate]
+# Local entry point for the verified ATYRO installer release bundle.
+# Do not stream this file to Bash: it requires the companion scripts in the bundle.
 set -Eeuo pipefail
-REPO="${ATYRO_REPO:-Tanveer9830/Theam}"
-BRANCH="${ATYRO_BRANCH:-main}"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)"
-if [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/install-all.sh" ]]; then
-  exec bash "$SCRIPT_DIR/install-all.sh" "$@"
+if [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/scripts/installer-ui.sh" ]]; then
+  source "$SCRIPT_DIR/scripts/installer-ui.sh"
+  atyro_brand
+else
+  printf '%s\n' '  /\_/\\' ' / ATYRO \\' '/ CLOUD   \' '────────────' '' 'ATYRO CLOUD' 'MADE BY TANVEER'
 fi
-TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
-URL="https://raw.githubusercontent.com/$REPO/$BRANCH/install-all.sh"
-curl --fail --location --silent --show-error --retry 2 "$URL" -o "$TMP/install-all.sh"
-bash "$TMP/install-all.sh" "$@"
+
+if [[ -z "$SCRIPT_DIR" || ! -f "$SCRIPT_DIR/install-all.sh" ]]; then
+  echo "The installer bundle is incomplete. Download the release archive, verify its checksum, then run install.sh from the extracted folder." >&2
+  exit 1
+fi
+
+ATYRO_BRAND_SHOWN=1 exec bash "$SCRIPT_DIR/install-all.sh" "$@"

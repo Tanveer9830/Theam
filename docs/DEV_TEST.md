@@ -1,14 +1,6 @@
 # Development and verification
 
-Use a Pterodactyl Panel 2.0 checkout. From the Panel root:
-
-```bash
-composer install --no-dev --no-interaction
-npm ci
-npm run sdk:testing
-```
-
-Then place this theme at `extensions/atyro`, link the Panel SDK at `node_modules/@pterodactyl/sdk` to `packages/sdk`, and run from the extension directory:
+The native extension uses Pterodactyl 2.0's SDK. From a Pterodactyl v2.0.0 source checkout, install the Panel's PHP and frontend dependencies, run `npm run sdk:testing`, place ATYRO at `extensions/atyro`, link `node_modules/@pterodactyl/sdk` to `packages/sdk`, then run the checks from the extension directory:
 
 ```bash
 npm run verify
@@ -19,23 +11,28 @@ npm run build
 php ../../artisan p:extension:doctor .
 php ../../artisan p:extension:pack . --force --output=atyro.pteroext
 unzip -t atyro.pteroext
-sha256sum atyro.pteroext > SHA256SUMS
 ```
 
-Do not run a nested `npm install` inside the extension; the Panel root already contains the frontend dependency tree, and the extension should resolve the same SDK version the Panel provides.
+The separate game add-on extension is built and packaged in the CI workflow from `extensions/atyro-installer/`. It shares the Panel checkout's SDK and dependency tree, then runs `npm run typecheck`, `npm run build`, `p:extension:doctor`, and `p:extension:pack`.
 
-Node.js 22.12+ and PHP 8.3+ are required for the source build. Test the packed extension on a disposable Panel before production use.
+Node.js 22.12+ and PHP 8.3+ are required for the native build. Use the Panel's dependency tree; do not create a second dependency installation inside the extension.
 
-## Manual test checklist
+CI tests the legacy adapter separately on Pterodactyl v1.11.11 and v1.15.3. Manual checks on a disposable Panel are still needed for visual behavior and interactions.
 
-- [ ] Install and enable on a disposable Pterodactyl 2.0 Panel.
-- [ ] Preview for me before global activation.
-- [ ] Verify sign-in, password reset, two-factor authentication and password managers.
-- [ ] Check desktop navigation and rail toggle.
-- [ ] Check mobile drawer, Escape close, and horizontal overflow.
-- [ ] Verify dashboard search, pagination, server cards and permission-aware power controls.
-- [ ] Verify CPU/RAM/disk values reflect Panel metrics and hide when unavailable.
-- [ ] Test branding, colours, logo, background, AMOLED and effects settings.
-- [ ] Check dark and light schemes.
-- [ ] Check console, files, databases and account pages.
+## Manual review checklist
+
+- [ ] Review the browser preview on desktop and mobile.
+- [ ] Confirm the sample-data label is visible and each preview-only control is clearly described.
+- [ ] Install the native package on a disposable 2.0.0 Panel, preview it, then activate it.
+- [ ] Test sign-in, password reset, two-factor authentication, and password managers.
+- [ ] Check sidebar navigation, mobile drawer, focus visibility, and reduced motion.
+- [ ] Check server search, pagination, cards, and permission-aware power controls.
+- [ ] Verify resource values against Panel metrics.
+- [ ] Review branding, color schemes, logo, background, and effects settings.
+- [ ] Check console, files, databases, and account pages.
 - [ ] Verify `?safe_mode=1` loads classic.
+- [ ] Use the update and rollback flow on a disposable 2.0.0 Panel.
+- [ ] On a disposable server, verify a Paper plugin install and SHA-512 failure handling.
+- [ ] On a disposable FiveM server, import a reviewed resource ZIP and confirm `server.cfg` remains unchanged.
+
+The automated compatibility matrix does not include Pterodactyl 2.0.6 or every 1.x patch release.

@@ -9,7 +9,7 @@ if ($argc < 2) {
 
 $marker = '<!-- ATYRO CLOUD legacy theme stylesheet; managed by Tanveer installer -->';
 $snippet = "        {$marker}\n" .
-    "        <link rel=\"stylesheet\" href=\"{{ asset('atyro/legacy-v1.css') }}?v=1.1.2\">\n";
+    "        <link rel=\"stylesheet\" href=\"{{ asset('atyro/legacy-v1.css') }}?v=1.1.4\">\n";
 
 foreach (array_slice($argv, 1) as $file) {
     if (!is_file($file) || !is_readable($file) || !is_writable($file)) {

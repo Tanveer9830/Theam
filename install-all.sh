@@ -1,86 +1,115 @@
 #!/usr/bin/env bash
-# One-command bootstrap: install Pterodactyl only when absent, then detect and install ATYRO.
-# Panel installer: community-maintained (not the official Pterodactyl project).
-# Usage: sudo bash <(curl -fsSL https://raw.githubusercontent.com/Tanveer9830/Theam/main/install-all.sh)
+# Interactive, version-checked ATYRO installer for an existing Pterodactyl Panel.
+# Usage: sudo bash install.sh [--panel-dir PATH] [--activate]
 set -Eeuo pipefail
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+[[ -f "$SCRIPT_DIR/scripts/installer-ui.sh" && -f "$SCRIPT_DIR/scripts/panel-compat.sh" ]] || {
+  echo "The ATYRO installer bundle is incomplete. Download and verify the full release bundle first." >&2
+  exit 1
+}
+source "$SCRIPT_DIR/scripts/installer-ui.sh"
+source "$SCRIPT_DIR/scripts/panel-compat.sh"
+
+[[ "${ATYRO_BRAND_SHOWN:-0}" == 1 ]] || atyro_brand
 PANEL_DIR="${PANEL_DIR:-/var/www/pterodactyl}"
-ATYRO_REPO="${ATYRO_REPO:-Tanveer9830/Theam}"
-ATYRO_TAG="${ATYRO_TAG:-latest}"
+NON_INTERACTIVE=0
+YES=0
 ACTIVATE=0
-for argument in "$@"; do
-    case "$argument" in
-        --activate) ACTIVATE=1 ;;
-        *) echo "Unknown option: $argument" >&2; exit 2 ;;
-    esac
-done
 
-if [ "$(id -u)" -ne 0 ]; then
-    echo "Run this bootstrap as root (sudo)." >&2
-    exit 1
-fi
-for command in curl tar sha256sum php find; do
-    command -v "$command" >/dev/null 2>&1 || { echo "Required command not found: $command" >&2; exit 1; }
-done
+usage() {
+  cat <<'EOF'
+Usage: sudo bash install.sh [options]
 
-if [ ! -f "$PANEL_DIR/artisan" ]; then
-    if [ "$PANEL_DIR" != "/var/www/pterodactyl" ]; then
-        echo "A fresh Panel install uses /var/www/pterodactyl. Set PANEL_DIR only when a Panel already exists there." >&2
-        exit 1
-    fi
-    if [ -d "$PANEL_DIR" ] && [ -n "$(find "$PANEL_DIR" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null)" ]; then
-        echo "Found a non-empty directory without artisan: $PANEL_DIR" >&2
-        echo "Refusing to overwrite it. Move or back up that directory first." >&2
-        exit 1
-    fi
-
-    echo "No Panel found at $PANEL_DIR. Starting the interactive community Panel installer."
-    echo "Choose Panel installation (not Wings-only), select the Panel version, and finish all prompts."
-    TEMP_INSTALLER="$(mktemp)"
-    trap 'rm -f "$TEMP_INSTALLER"' EXIT
-    curl --fail --location --silent --show-error https://pterodactyl-installer.se -o "$TEMP_INSTALLER"
-    bash "$TEMP_INSTALLER"
-    rm -f "$TEMP_INSTALLER"
-    trap - EXIT
-fi
-
-[ -f "$PANEL_DIR/artisan" ] || {
-    echo "Panel installation did not create $PANEL_DIR/artisan. No theme was installed." >&2
-    exit 1
+Options:
+  --panel-dir PATH       Installed Panel directory (default: /var/www/pterodactyl)
+  --activate             Activate ATYRO globally after installation (Pterodactyl 2.0.0 only)
+  --non-interactive      Detect the Panel and skip menus
+  --yes                  Confirm installation when used with --non-interactive
+  -h, --help             Show this help
+EOF
 }
 
-TEMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TEMP_DIR"' EXIT
+while [[ "$#" -gt 0 ]]; do
+  case "$1" in
+    --panel-dir)
+      [[ "$#" -ge 2 ]] || { echo "--panel-dir requires a path." >&2; exit 2; }
+      PANEL_DIR="$2"
+      shift 2
+      ;;
+    --activate) ACTIVATE=1; shift ;;
+    --non-interactive) NON_INTERACTIVE=1; shift ;;
+    --yes) YES=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
+  esac
+done
 
-if [ -f "$PANEL_DIR/app/Console/Commands/Extensions/InstallCommand.php" ]; then
-    echo "Detected Pterodactyl 2.x. Installing the ATYRO extension package."
-    curl --fail --location --silent --show-error "https://raw.githubusercontent.com/$ATYRO_REPO/main/get.sh" -o "$TEMP_DIR/get.sh"
-    if [ "$ACTIVATE" -eq 1 ]; then
-        bash "$TEMP_DIR/get.sh" "$PANEL_DIR" --activate
-    else
-        bash "$TEMP_DIR/get.sh" "$PANEL_DIR"
-    fi
-elif [ -f "$PANEL_DIR/resources/views/templates/wrapper.blade.php" ] && [ -f "$PANEL_DIR/resources/views/layouts/admin.blade.php" ]; then
-    echo "Detected Pterodactyl 1.x. Downloading the versioned ATYRO legacy adapter."
-    if [ "$ATYRO_TAG" = "latest" ]; then
-        BASE="https://github.com/$ATYRO_REPO/releases/latest/download"
-    else
-        BASE="https://github.com/$ATYRO_REPO/releases/download/$ATYRO_TAG"
-    fi
-
-    curl --fail --location --silent --show-error --retry 2 "$BASE/atyro-legacy-v1.tar.gz" -o "$TEMP_DIR/atyro-legacy-v1.tar.gz"
-    curl --fail --location --silent --show-error --retry 2 "$BASE/SHA256SUMS" -o "$TEMP_DIR/SHA256SUMS"
-    grep -E '^[A-Fa-f0-9]{64}[[:space:]]+atyro-legacy-v1\.tar\.gz$' "$TEMP_DIR/SHA256SUMS" > "$TEMP_DIR/legacy.sha256" || {
-        echo "Release checksum manifest does not contain the legacy adapter archive. Refusing to install." >&2
-        exit 1
-    }
-    (cd "$TEMP_DIR" && sha256sum --check --strict legacy.sha256)
-    tar -tzf "$TEMP_DIR/atyro-legacy-v1.tar.gz" >/dev/null
-    tar -xzf "$TEMP_DIR/atyro-legacy-v1.tar.gz" -C "$TEMP_DIR"
-    bash "$TEMP_DIR/legacy-v1/install.sh" "$PANEL_DIR"
-else
-    echo "Unrecognized Panel layout. No theme files were changed." >&2
-    exit 1
+if [[ "$NON_INTERACTIVE" -eq 0 ]]; then
+  if ! atyro_select_menu "ATYRO CLOUD INSTALLER" \
+      "Install ATYRO CLOUD Theme" \
+      "Exit Installer"; then
+    echo "Installer cancelled. No files were changed."
+    exit 0
+  fi
+  if [[ "$ATYRO_SELECTED" -eq 1 ]]; then
+    echo "Installer closed. No files were changed."
+    exit 0
+  fi
 fi
 
-echo "Pterodactyl + ATYRO bootstrap finished. Theme watermark: Made by Tanveer."
+if [[ "$NON_INTERACTIVE" -eq 0 && ! -f "$PANEL_DIR/artisan" ]]; then
+  printf 'Panel directory [%s]: ' "$PANEL_DIR"
+  read -r entered_path || { echo "Installer cancelled."; exit 0; }
+  [[ -n "$entered_path" ]] && PANEL_DIR="$entered_path"
+fi
+
+PANEL_DIR="$(cd -- "$PANEL_DIR" 2>/dev/null && pwd)" || {
+  echo "Panel directory does not exist: $PANEL_DIR" >&2
+  echo "Install Pterodactyl first. The ATYRO installer does not fetch or run a separate Panel installer." >&2
+  exit 1
+}
+compatibility="$(atyro_detect_panel "$PANEL_DIR")" || exit 1
+read -r PANEL_VERSION PACKAGE_FAMILY <<<"${compatibility//$'\t'/ }"
+
+if [[ "$NON_INTERACTIVE" -eq 0 ]]; then
+  printf '\nDetected Pterodactyl %s. Select the matching verified package.\n' "$PANEL_VERSION"
+  if ! atyro_select_menu "SELECT PANEL VERSION" \
+      "Pterodactyl 1.x — legacy adapter (verified: 1.11.11, 1.15.3)" \
+      "Pterodactyl 2.x — native extension (verified: 2.0.0)"; then
+    echo "Version selection cancelled. No files were changed."
+    exit 0
+  fi
+  if [[ "$PACKAGE_FAMILY" == legacy-v1 && "$ATYRO_SELECTED" -ne 0 ]] || \
+     [[ "$PACKAGE_FAMILY" == native-v2 && "$ATYRO_SELECTED" -ne 1 ]]; then
+    echo "Selected package does not match detected Panel $PANEL_VERSION. No files were changed." >&2
+    exit 1
+  fi
+fi
+
+if [[ "$ACTIVATE" -eq 1 && "$PACKAGE_FAMILY" != native-v2 ]]; then
+  echo "--activate applies only to the native Pterodactyl 2.0.0 theme. The legacy adapter is applied directly." >&2
+  exit 2
+fi
+
+package_label="ATYRO CLOUD ${PACKAGE_FAMILY}"
+backup_label="$PANEL_DIR/storage/app/atyro-backups (enabled)"
+if [[ "$NON_INTERACTIVE" -eq 0 ]]; then
+  if ! atyro_confirm_summary "$PANEL_VERSION" "$package_label" "$backup_label"; then
+    echo "Installation cancelled. No files were changed."
+    exit 0
+  fi
+elif [[ "$YES" -ne 1 ]]; then
+  echo "Non-interactive installation requires both --non-interactive and --yes." >&2
+  exit 2
+fi
+
+echo "Installing ATYRO CLOUD for Panel $PANEL_VERSION."
+if [[ "$PACKAGE_FAMILY" == native-v2 ]]; then
+  args=("$PANEL_DIR" --yes)
+  [[ "$ACTIVATE" -eq 1 ]] && args+=(--activate)
+  ATYRO_BRAND_SHOWN=1 ATYRO_CONFIRMED=1 bash "$SCRIPT_DIR/get.sh" "${args[@]}"
+else
+  ATYRO_CONFIRMED=1 bash "$SCRIPT_DIR/legacy-v1/install.sh" "$PANEL_DIR"
+fi
+echo "Installation completed. Watermark: MADE BY TANVEER."

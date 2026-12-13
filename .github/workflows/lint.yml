@@ -10,4 +10,9 @@ jobs:
         with: { node-version: 22 }
       - run: node scripts/verify-manifest.mjs
       - run: node scripts/verify-css.mjs
-      - run: for f in get.sh scripts/*.sh; do bash -n "$f"; done
+      - run: |
+          for f in install.sh install-all.sh get.sh update.sh scripts/*.sh legacy-v1/*.sh; do bash -n "$f"; done
+          node --check preview/preview.js
+          node --check extensions/atyro-installer/vite.config.mjs
+      - name: Validate extension manifest JSON
+        run: node -e "const m=JSON.parse(require('node:fs').readFileSync('extensions/atyro-installer/extension.json','utf8')); if(m.id!=='atyro-installer'||m.ui?.entry!=='dist/client.js') process.exit(1)"
