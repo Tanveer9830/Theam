@@ -2,7 +2,7 @@
 
 The legacy adapter styles the existing Pterodactyl 1.x Blade layouts and React/Tailwind interface. It does not load the native 2.x extension or replace Panel authentication, permissions, APIs, routes, or server actions.
 
-Verified targets are Pterodactyl 1.11.11 and 1.15.3. CI installs the adapter, repeats the install to check idempotency, then uninstalls it and verifies the original templates are restored. Other 1.x releases are not in the current compatibility matrix.
+Verified targets are Pterodactyl 1.11.11 and 1.12.3. CI installs the adapter, repeats the install to check idempotency, then uninstalls it and verifies the original templates are restored. Other 1.x releases are not in the current compatibility matrix.
 
 The adapter backs up the client and admin Blade files and any previous ATYRO stylesheet before patching. The state file points into a managed backup directory; the uninstaller refuses to restore a path outside it.
 

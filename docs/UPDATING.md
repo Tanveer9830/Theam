@@ -7,7 +7,7 @@
 
 The updater uses the local, verified bundle and does not download a shell script from the moving `main` branch. The native 2.x package is checked with `p:extension:doctor`; Pterodactyl keeps the old extension if installation or activation fails. ATYRO also stores a private backup of its previous extension and enabled state under `storage/app/atyro-backups`.
 
-The compatibility workflow currently verifies Pterodactyl 1.11.11, 1.15.3, and 2.0.0. Test Panel upgrades on a copy first. For any other Panel version, wait until CI includes it in the compatibility matrix; do not bypass the installer's version check.
+The compatibility workflow currently verifies Pterodactyl 1.11.11, 1.12.3, and 2.0.0. Test Panel upgrades on a copy first. For any other Panel version, wait until CI includes it in the compatibility matrix; do not bypass the installer's version check.
 
 To restore the saved ATYRO state, run `sudo bash scripts/rollback.sh <panel-directory> <backup-archive>`. This restores only ATYRO and leaves other extensions alone.
 

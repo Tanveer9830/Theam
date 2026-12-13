@@ -1,6 +1,6 @@
 # GitHub releases and compatibility checks
 
-The CI workflow builds the native extension against Pterodactyl v2.0.0 and checks the legacy adapter against v1.11.11 and v1.15.3. It verifies the manifest and CSS, generates extension types, runs TypeScript checks and tests, builds and packages the native theme, then runs legacy install, repeated install, and uninstall checks on both 1.x source snapshots.
+The CI workflow builds the native extension against Pterodactyl v2.0.0 and checks the legacy adapter against v1.11.11 and v1.12.3. It verifies the manifest and CSS, generates extension types, runs TypeScript checks and tests, builds and packages the native theme, then runs legacy install, repeated install, and uninstall checks on both 1.x source snapshots.
 
 A successful main-branch CI run uploads these release artifacts:
 

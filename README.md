@@ -15,7 +15,7 @@ The preview is self-contained and uses fictional names, addresses, status, and m
 | Pterodactyl release | ATYRO format | Verification |
 |---|---|---|
 | 1.11.11 | Legacy Blade/CSS adapter | CI install, repeat install, and uninstall |
-| 1.15.3 | Legacy Blade/CSS adapter | CI install, repeat install, and uninstall |
+| 1.12.3 | Legacy Blade/CSS adapter | CI install, repeat install, and uninstall |
 | 2.0.0 | Native `.pteroext` theme | SDK build, type checks, tests, doctor, and package checks in CI |
 
 The installer checks the Panel's own `CHANGELOG.md` and refuses versions outside this matrix. The project brief names 2.0.6, but the [official Pterodactyl releases](https://github.com/pterodactyl/panel/releases) currently list 2.0.0 as the stable 2.x release. ATYRO does not claim or install support for 2.0.6.
@@ -81,7 +81,7 @@ The rollback restores only ATYRO and preserves unrelated extensions. On 1.x, use
 
 ## Build and checks
 
-The CI workflow checks the native theme and game add-on extensions against Pterodactyl 2.0.0 and the legacy adapter independently against 1.11.11 and 1.15.3. A CI release contains both `.pteroext` packages, the legacy adapter, the theme installer bundle, and `SHA256SUMS`.
+The CI workflow checks the native theme and game add-on extensions against Pterodactyl 2.0.0 and the legacy adapter independently against 1.11.11 and 1.12.3. A CI release contains both `.pteroext` packages, the legacy adapter, the theme installer bundle, and `SHA256SUMS`.
 
 A checksum downloaded from the same release confirms the files match that release's checksum list; it is not an independent signature of the publisher. Review the release and source before running installer code as root.
 

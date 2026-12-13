@@ -8,6 +8,6 @@
 - `scripts/panel-compat.sh`: exact Panel version and layout checks.
 - `scripts/rollback.sh`: safe, ATYRO-only restore using an installer backup.
 - `scripts/verify-manifest.mjs`, `scripts/verify-css.mjs`: local manifest and stylesheet checks.
-- `.github/workflows/ci.yml`: native 2.0.0 builds, add-on package checks, and 1.11.11/1.15.3 legacy installation checks.
+- `.github/workflows/ci.yml`: native 2.0.0 builds, add-on package checks, and 1.11.11/1.12.3 legacy installation checks.
 - `.github/workflows/preview-pages.yml`: publishes the standalone preview under `/preview/` on GitHub Pages.
 - `.github/workflows/release.yml`: publishes checksummed packages and installer bundles after main-branch CI succeeds.

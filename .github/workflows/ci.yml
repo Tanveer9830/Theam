@@ -94,7 +94,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        panel_ref: [v1.11.11, v1.15.3]
+        panel_ref: [v1.11.11, v1.12.3]
     runs-on: ubuntu-latest
     steps:
       - name: Check out theme

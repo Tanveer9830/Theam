@@ -75,7 +75,7 @@ read -r PANEL_VERSION PACKAGE_FAMILY <<<"${compatibility//$'\t'/ }"
 if [[ "$NON_INTERACTIVE" -eq 0 ]]; then
   printf '\nDetected Pterodactyl %s. Select the matching verified package.\n' "$PANEL_VERSION"
   if ! atyro_select_menu "SELECT PANEL VERSION" \
-      "Pterodactyl 1.x — legacy adapter (verified: 1.11.11, 1.15.3)" \
+      "Pterodactyl 1.x — legacy adapter (verified: 1.11.11, 1.12.3)" \
       "Pterodactyl 2.x — native extension (verified: 2.0.0)"; then
     echo "Version selection cancelled. No files were changed."
     exit 0

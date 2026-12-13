@@ -17,7 +17,7 @@ The separate game add-on extension is built and packaged in the CI workflow from
 
 Node.js 22.12+ and PHP 8.3+ are required for the native build. Use the Panel's dependency tree; do not create a second dependency installation inside the extension.
 
-CI tests the legacy adapter separately on Pterodactyl v1.11.11 and v1.15.3. Manual checks on a disposable Panel are still needed for visual behavior and interactions.
+CI tests the legacy adapter separately on Pterodactyl v1.11.11 and v1.12.3. Manual checks on a disposable Panel are still needed for visual behavior and interactions.
 
 ## Manual review checklist
 

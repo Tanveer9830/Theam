@@ -8,7 +8,7 @@
 
 **Can I install Minecraft plugins or FiveM resources?** The optional Pterodactyl 2.0 add-on extension can install compatible Modrinth Paper plugins and import a trusted FiveM resource ZIP. It does not modify `server.cfg` or install dependencies automatically.
 
-**Does it work on Pterodactyl 1.11?** CI verifies 1.11.11 and 1.15.3 with the legacy adapter. Other 1.x point releases are not in the verified matrix yet.
+**Does it work on Pterodactyl 1.11?** CI verifies 1.11.11 and 1.12.3 with the legacy adapter. Other 1.x point releases are not in the verified matrix yet.
 
 **Does it work on Pterodactyl 2.0.6?** No 2.0.6 release is listed by the official project at this time. The native theme is verified against 2.0.0 only.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ATYRO CLOUD legacy installer for verified Pterodactyl Panel 1.11.11 and 1.15.3.
+# ATYRO CLOUD legacy installer for verified Pterodactyl Panel 1.11.11 and 1.12.3.
 # Usage: sudo bash install.sh /var/www/pterodactyl
 set -Eeuo pipefail
 printf '%s\n' '  /\_/\\' ' / ATYRO \\' '/ CLOUD   \' '────────────' '' 'ATYRO CLOUD' 'MADE BY TANVEER'
@@ -40,10 +40,10 @@ fi
 
 PANEL_VERSION="$(sed -nE '/^## v[0-9]+\.[0-9]+\.[0-9]+$/ { s/^## v//; p; q; }' "$PANEL_DIR/CHANGELOG.md" 2>/dev/null || true)"
 case "$PANEL_VERSION" in
-    1.11.11|1.15.3) ;;
+    1.11.11|1.12.3) ;;
     *)
     echo "Unsupported or unknown Panel version: ${PANEL_VERSION:-unknown}." >&2
-    echo "Verified legacy targets are 1.11.11 and 1.15.3. No files were changed." >&2
+    echo "Verified legacy targets are 1.11.11 and 1.12.3. No files were changed." >&2
     exit 1
     ;;
 esac

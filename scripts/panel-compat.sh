@@ -9,7 +9,7 @@ atyro_detect_panel() {
   [[ -n "$version" ]] || { echo "Could not read the Panel version from CHANGELOG.md; refusing to guess." >&2; return 1; }
 
   case "$version" in
-    1.11.11|1.15.3)
+    1.11.11|1.12.3)
       [[ -f "$panel_dir/resources/views/templates/wrapper.blade.php" && -f "$panel_dir/resources/views/layouts/admin.blade.php" ]] || {
         echo "Panel $version is missing the tested Pterodactyl 1.x layouts." >&2
         return 1
@@ -25,7 +25,7 @@ atyro_detect_panel() {
       ;;
     *)
       echo "Panel $version is not in ATYRO's verified compatibility matrix." >&2
-      echo "Verified versions: 1.11.11, 1.15.3, and 2.0.0. No files were changed." >&2
+      echo "Verified versions: 1.11.11, 1.12.3, and 2.0.0. No files were changed." >&2
       return 1
       ;;
   esac

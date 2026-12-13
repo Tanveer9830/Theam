@@ -1,6 +1,6 @@
 # Troubleshooting
 
-- **Panel version is unsupported or unknown:** the installer reads `CHANGELOG.md` and stops if the version is not in the CI-verified matrix. Do not set an override to bypass the check. Current verified versions are 1.11.11, 1.15.3, and 2.0.0.
+- **Panel version is unsupported or unknown:** the installer reads `CHANGELOG.md` and stops if the version is not in the CI-verified matrix. Do not set an override to bypass the check. Current verified versions are 1.11.11, 1.12.3, and 2.0.0.
 - **The brief names Pterodactyl 2.0.6:** that version is not listed on the official Pterodactyl releases page as of this documentation update. The native extension is verified against 2.0.0; no 2.0.6 claim is made.
 - **Panel directory not found:** install Pterodactyl first, then pass its path with `--panel-dir`. ATYRO does not install Pterodactyl or Wings.
 - **Extension package is missing or checksum fails:** wait until the release workflow finishes successfully. Do not skip checksum verification or use a package from a different tag.

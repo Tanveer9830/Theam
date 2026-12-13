@@ -19,7 +19,7 @@ sudo bash install.sh --panel-dir /var/www/pterodactyl
 
 The installer first shows ATYRO CLOUD branding, then offers Install or Exit. It reads the installed version from the Panel's changelog and offers the matching legacy or native package. It shows the target, package, and backup location before asking for confirmation.
 
-Verified targets are Pterodactyl 1.11.11, 1.15.3, and 2.0.0. Other versions stop safely. Pterodactyl 2.0.6 is not listed as an official release at the time this documentation was updated.
+Verified targets are Pterodactyl 1.11.11, 1.12.3, and 2.0.0. Other versions stop safely. Pterodactyl 2.0.6 is not listed as an official release at the time this documentation was updated.
 
 The installer does not fetch or run a third-party Pterodactyl installer. If no Panel is found, install Pterodactyl using its official instructions and rerun ATYRO.
 
@@ -42,7 +42,7 @@ sudo bash get.sh /var/www/pterodactyl
 sudo bash legacy-v1/install.sh /var/www/pterodactyl
 ```
 
-`get.sh` installs the native 2.0.0 extension. The legacy script installs the CSS adapter on 1.11.11 or 1.15.3.
+`get.sh` installs the native 2.0.0 extension. The legacy script installs the CSS adapter on 1.11.11 or 1.12.3.
 
 ## Remove or restore
 

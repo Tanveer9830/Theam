@@ -10,7 +10,7 @@
 ## 1.1.3
 
 - Replace the remote full-Panel bootstrap with a local, keyboard-driven theme installer for verified Panel versions.
-- Add exact compatibility checks and CI coverage for Pterodactyl 1.11.11, 1.15.3, and 2.0.0; document that 2.0.6 is not an available verified target.
+- Add exact compatibility checks and CI coverage for Pterodactyl 1.11.11, 1.12.3, and 2.0.0; document that 2.0.6 is not an available verified target.
 - Add post-install checks and ATYRO-only backup/rollback for the native extension.
 - Package and checksum the installer bundle with each release.
 - Rebuild the browser preview with client, admin, server, console, activity, and node views; mark all sample content and preview-only actions.
