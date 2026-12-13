@@ -6,7 +6,7 @@ The extension package includes a custom ATYRO game mark (`icon.png`) for the Pan
 
 ## Install
 
-Download `atyro-installer.pteroext` and `SHA256SUMS` from the [ATYRO release page](https://github.com/Tanveer9830/Theam/releases/latest). Verify the checksum, then run from the Panel directory as its service account:
+Download `atyro-installer.pteroext` and `SHA256SUMS` from the [ATYRO release page](https://github.com/Tanveer9830/Theme/releases/latest). Verify the checksum, then run from the Panel directory as its service account:
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS

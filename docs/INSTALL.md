@@ -4,7 +4,7 @@ ATYRO installs into an existing Pterodactyl Panel. It does not install Pterodact
 
 ## Get and verify the bundle
 
-Download `atyro-theme-installer.tar.gz` and `SHA256SUMS` from the [latest release](https://github.com/Tanveer9830/Theam/releases/latest). The checksum file is published with the release, so the check confirms file integrity but does not independently authenticate the publisher.
+Download `atyro-theme-installer.tar.gz` and `SHA256SUMS` from the [latest release](https://github.com/Tanveer9830/Theme/releases/latest). The checksum file is published with the release, so the check confirms file integrity but does not independently authenticate the publisher.
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS

@@ -12,6 +12,6 @@ A successful main-branch CI run uploads these release artifacts:
 
 The release workflow verifies these files and publishes them under the version from `extension.json`. It does not overwrite an existing tag. The checksum list is distributed beside the artifacts and does not independently prove who published them.
 
-The separate public preview deploys to `https://tanveer9830.github.io/Theam/preview/` when the preview or its workflow changes on `main` or the current review branch. Its controls are static examples; they do not connect to a Panel.
+The separate public preview deploys to `https://tanveer9830.github.io/Theme/preview/` when the preview or its workflow changes on `main` or the current review branch. Its controls are static examples; they do not connect to a Panel.
 
 The PDF project brief asks for Pterodactyl 2.0.6. The official release list currently shows v2.0.0 as the stable 2.x release; ATYRO does not claim 2.0.6 support until an official release exists and CI verifies it.

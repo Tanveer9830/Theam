@@ -26,7 +26,7 @@ compatibility="$(atyro_detect_panel "$P")" || exit 1
 read -r PANEL_VERSION FAMILY <<<"${compatibility//$'\t'/ }"
 [[ "$FAMILY" == native-v2 ]] || { echo "The native theme installer requires a verified Pterodactyl 2.x Panel." >&2; exit 1; }
 
-REPO="${ATYRO_REPO:-Tanveer9830/Theam}"
+REPO="${ATYRO_REPO:-Tanveer9830/Theme}"
 TAG="${ATYRO_TAG:-latest}"
 [[ "$REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "Invalid ATYRO_REPO: $REPO" >&2; exit 1; }
 for command in curl php sha256sum unzip stat tar grep sed mktemp; do
