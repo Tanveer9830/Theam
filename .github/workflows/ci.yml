@@ -12,11 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out theme
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: theme
       - name: Check out Pterodactyl Panel
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: pterodactyl/panel
           ref: v2.0.0
@@ -28,9 +28,10 @@ jobs:
           extensions: mbstring, intl, pdo_mysql, posix, zip, bcmath, gd, curl, xml
           tools: composer:v2
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22.12'
+          package-manager-cache: false
       - name: Check shell scripts
         run: |
           bash -n theme/install.sh
@@ -98,11 +99,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out theme
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: theme
       - name: Check out current Pterodactyl 1.x
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: pterodactyl/panel
           ref: ${{ matrix.panel_ref }}
