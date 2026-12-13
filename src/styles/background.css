@@ -7,7 +7,6 @@
             radial-gradient(48rem 32rem at 102% 18%, color-mix(in oklab, var(--atyro-deep, #991b1b) 20%, transparent), transparent 66%),
             radial-gradient(56rem 36rem at 48% 118%, color-mix(in oklab, var(--atyro-deep, #991b1b) 16%, transparent), transparent 62%),
             linear-gradient(180deg, var(--background) 0%, color-mix(in oklab, var(--background) 92%, #121218) 100%);
-        background-attachment: fixed;
     }
     .light body {
         background:

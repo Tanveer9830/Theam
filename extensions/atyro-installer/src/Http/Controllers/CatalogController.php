@@ -9,7 +9,7 @@ use Pterodactyl\Models\Server;
 
 final class CatalogController
 {
-    private const USER_AGENT = 'Tanveer9830/atyro-installer/1.0.0 (https://github.com/Tanveer9830/Theam)';
+    private const USER_AGENT = 'Tanveer9830/atyro-installer/1.0.0 (https://github.com/Tanveer9830/Theme)';
 
     public function search(Request $request, Server $server): JsonResponse
     {

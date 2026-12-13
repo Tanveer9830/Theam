@@ -1,6 +1,6 @@
 # Updating ATYRO CLOUD
 
-1. Download `atyro-theme-installer.tar.gz` and `SHA256SUMS` from the [latest release](https://github.com/Tanveer9830/Theam/releases/latest).
+1. Download `atyro-theme-installer.tar.gz` and `SHA256SUMS` from the [latest release](https://github.com/Tanveer9830/Theme/releases/latest).
 2. Verify the bundle with `sha256sum --check --ignore-missing SHA256SUMS` and extract it.
 3. Run `sudo bash update.sh /var/www/pterodactyl` from the extracted folder.
 4. Review the installer summary and confirm the update.

@@ -5,6 +5,8 @@
 - Refine the theme with an original low-contrast starfield, restrained nebula atmosphere, and custom orbital dashboard art while keeping crimson as the action colour.
 - Improve the preview's spacing and phone metric layout, add page metadata, and publish the license alongside the standalone preview.
 - Add the MIT license and clarify how it relates to third-party dependencies and game add-on resources.
+- Rename the GitHub repository to `Theme` and update the preview, release, and installer links.
+- Add clear keyboard focus styling and avoid fixed background painting on mobile browsers.
 
 ## 1.1.4
 

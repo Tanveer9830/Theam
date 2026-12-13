@@ -6,7 +6,7 @@ The theme keeps the exact creator credit **MADE BY TANVEER**. It does not replac
 
 ## Browser preview
 
-Open the [ATYRO CLOUD preview](https://tanveer9830.github.io/Theam/preview/) on desktop or mobile. Switch between Client and Admin, browse the sample server list, and review the console and node layouts.
+Open the [ATYRO CLOUD preview](https://tanveer9830.github.io/Theme/preview/) on desktop or mobile. Switch between Client and Admin, browse the sample server list, and review the console and node layouts.
 
 The interface reflows for narrow phones, tablets, laptops, and large desktop screens. It uses system font fallbacks and includes touch-sized controls, iOS safe-area spacing, and input sizing that avoids Safari's automatic zoom on focus.
 
@@ -24,7 +24,7 @@ The installer checks the Panel's own `CHANGELOG.md` and refuses versions outside
 
 ## Install on an existing Panel
 
-Download the installer bundle and its checksum from the [latest GitHub release](https://github.com/Tanveer9830/Theam/releases/latest). Check the bundle, extract it, then run the local installer from the extracted directory:
+Download the installer bundle and its checksum from the [latest GitHub release](https://github.com/Tanveer9830/Theme/releases/latest). Check the bundle, extract it, then run the local installer from the extracted directory:
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS
@@ -43,7 +43,7 @@ The same release bundle contains `get.sh` for a native 2.0.0 install and `legacy
 
 ## Install the game add-on extension
 
-The optional installer is a separate extension for the CI-verified Pterodactyl 2.0 release; it is not included in the theme installer flow. Download `atyro-installer.pteroext` from the [latest release](https://github.com/Tanveer9830/Theam/releases/latest), verify it with the release `SHA256SUMS`, place it somewhere readable by the Panel account, then install it from the Panel directory:
+The optional installer is a separate extension for the CI-verified Pterodactyl 2.0 release; it is not included in the theme installer flow. Download `atyro-installer.pteroext` from the [latest release](https://github.com/Tanveer9830/Theme/releases/latest), verify it with the release `SHA256SUMS`, place it somewhere readable by the Panel account, then install it from the Panel directory:
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS

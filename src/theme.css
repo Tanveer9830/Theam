@@ -18,5 +18,6 @@
 @import './styles/auth.css';
 @import './styles/sidebar-rail.css';
 @import './styles/mobile.css';
+@import './styles/accessibility.css';
 
 @import './styles/watermark.css';
