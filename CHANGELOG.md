@@ -8,6 +8,7 @@
 - Rename the GitHub repository to `Theme` and update the preview, release, and installer links.
 - Add clear keyboard focus styling and avoid fixed background painting on mobile browsers.
 - Move GitHub Actions checkout and Node setup steps to Node 24-compatible releases.
+- Move artifact transfer steps to Node 24-compatible releases.
 
 ## 1.1.4
 

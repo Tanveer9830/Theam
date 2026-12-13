@@ -84,7 +84,7 @@ jobs:
           (cd "$GITHUB_WORKSPACE/release-assets" && sha256sum atyro-installer.pteroext >> SHA256SUMS)
       - name: Upload verified release packages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: atyro-release
           path: release-assets/
