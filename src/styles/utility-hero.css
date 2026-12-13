@@ -3,7 +3,9 @@
     position: relative;
     overflow: hidden;
     border: 1px solid var(--border);
-    background: linear-gradient(135deg, color-mix(in oklab, var(--card) 92%, transparent), var(--background));
+    background:
+        radial-gradient(ellipse at 88% 0%, color-mix(in oklab, #8277eb 10%, transparent), transparent 54%),
+        linear-gradient(135deg, color-mix(in oklab, var(--card) 92%, transparent), var(--background));
     &::before {
         content: '';
         position: absolute;
@@ -11,10 +13,25 @@
         width: 60%;
         height: 200%;
         pointer-events: none;
-        background: conic-gradient(from 200deg at 90% 10%, transparent 0 50%, color-mix(in oklab, var(--primary) 24%, transparent) 60%, transparent 72%);
-        filter: blur(18px);
+        background: radial-gradient(ellipse at 70% 36%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 68%);
+        filter: blur(22px);
+    }
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.42;
+        background-image:
+            radial-gradient(1px 1px at 18% 27%, rgba(255, 255, 255, 0.6) 50%, transparent 62%),
+            radial-gradient(1px 1px at 76% 22%, rgba(215, 204, 255, 0.65) 50%, transparent 62%),
+            radial-gradient(1px 1px at 86% 72%, rgba(255, 224, 225, 0.56) 50%, transparent 62%);
     }
 }
-[data-atyro-glow='false'] .atyro-hero::before {
+[data-atyro-glow='false'] .atyro-hero::before,
+[data-atyro-glow='false'] .atyro-hero::after {
+    display: none;
+}
+.light .atyro-hero::after {
     display: none;
 }

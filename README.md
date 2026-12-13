@@ -1,6 +1,6 @@
 # ATYRO CLOUD
 
-ATYRO CLOUD is a black-and-crimson theme for Pterodactyl. It styles the Panel's existing interface and leaves authentication, permissions, routes, APIs, and server controls with Pterodactyl.
+ATYRO CLOUD is an original graphite-and-crimson theme for Pterodactyl, with a restrained starfield and soft nebula colour in the dark interface. Red remains the action colour, so the space treatment stays quiet and readable. It styles the Panel's existing interface and leaves authentication, permissions, routes, APIs, and server controls with Pterodactyl.
 
 The theme keeps the exact creator credit **MADE BY TANVEER**. It does not replace the Panel with a separate client or admin system.
 
@@ -77,6 +77,7 @@ The rollback restores only ATYRO and preserves unrelated extensions. On 1.x, use
 ## Features
 
 - Responsive client dashboard, navigation, server cards, and sign-in styling.
+- Original celestial background treatment with a subtle starfield and custom orbital artwork.
 - Native Panel theme settings for branding, color schemes, and presentation.
 - Legacy stylesheet adapter for the tested 1.x releases.
 - Panel-owned authentication, APIs, console, file operations, and authorization.
@@ -90,3 +91,7 @@ The CI workflow checks the native theme and game add-on extensions against Ptero
 A checksum downloaded from the same release confirms the files match that release's checksum list; it is not an independent signature of the publisher. Review the release and source before running installer code as root.
 
 See [installation](docs/INSTALL.md), [updating](docs/UPDATING.md), [security](docs/SECURITY.md), and [development checks](docs/DEV_TEST.md) for details.
+
+## License
+
+Original ATYRO CLOUD project code and documentation are released under the [MIT License](LICENSE). Third-party packages, icons, Pterodactyl marks, and game add-on resources keep their own license terms; see [license notes](LICENSE-NOTES.md) before redistributing a bundle.

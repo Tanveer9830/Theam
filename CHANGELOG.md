@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Refine the theme with an original low-contrast starfield, restrained nebula atmosphere, and custom orbital dashboard art while keeping crimson as the action colour.
+- Improve the preview's spacing and phone metric layout, add page metadata, and publish the license alongside the standalone preview.
+- Add the MIT license and clarify how it relates to third-party dependencies and game add-on resources.
+
 ## 1.1.4
 
 - Add a separate Pterodactyl 2.x game add-on installer for Modrinth Paper plugins and FiveM resource ZIPs.
