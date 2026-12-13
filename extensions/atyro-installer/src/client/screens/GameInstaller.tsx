@@ -1,5 +1,6 @@
 import { useCurrentServerRequired, useServerPermission, http, httpErrorToHuman } from '@pterodactyl/sdk';
 import { useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import installerIcon from '../../../icon.png?url';
 import { ensureDirectory, hasDirectory, hasFile, listDirectory, uploadToPanel } from '../lib/panel-files';
 import { inspectFiveMZip, type ZipInspection } from '../lib/inspect-fivem-zip';
 import './GameInstaller.css';
@@ -237,10 +238,13 @@ export default function GameInstaller() {
     return (
         <div className="atyro-installer">
             <header className="atyro-installer__heading">
-                <div>
-                    <p className="atyro-installer__eyebrow">SERVER TOOLS <span aria-hidden="true">/</span> ATYRO CLOUD</p>
-                    <h1>Game add-ons</h1>
-                    <p className="atyro-installer__intro">Install a Paper plugin or bring in a resource package you trust.</p>
+                <div className="atyro-installer__title-row">
+                    <img className="atyro-installer__brand-icon" src={installerIcon} alt="" />
+                    <div>
+                        <p className="atyro-installer__eyebrow">ATYRO CLOUD <span aria-hidden="true">/</span> SERVER TOOLS</p>
+                        <h1>Game add-ons</h1>
+                        <p className="atyro-installer__intro">A considered way to add Paper plugins and trusted FiveM resources.</p>
+                    </div>
                 </div>
                 <div className="atyro-installer__server"><span aria-hidden="true">●</span>{server.attributes.name}</div>
             </header>

@@ -194,6 +194,7 @@ table { width: 100%; border-collapse: collapse; text-align: left; white-space: n
 }
 
 .console-addon-callout { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-top:14px; padding:14px 16px; border:1px solid #493137; border-radius:9px; background:linear-gradient(105deg,#211417,#141316); }
+.addon-page-title { display:flex; align-items:center; gap:14px; }.addon-page-title > img { width:52px; height:52px; flex:none; border:1px solid #71333d; border-radius:13px; box-shadow:0 8px 24px #8b202a25; }.addon-page-title h1 { margin-top:4px; }.addon-page-title .subhead { margin-top:5px; }
 .console-addon-callout > div { display:grid; gap:5px; }.console-addon-callout strong { font-size:10px; }.console-addon-callout small { color:#8f8990; font-size:8px; }.console-addon-callout .eyebrow { margin:0; color:#cc8088; font-size:7px; }
 .addon-preview-note { display:flex; align-items:flex-start; gap:10px; margin:0 0 14px; padding:11px 13px; border:1px solid #493137; border-radius:8px; background:#181416; color:#aaa5ac; font-size:9px; line-height:1.65; }
 .addon-preview-note > span { display:grid; width:19px; height:19px; flex:none; place-items:center; border:1px solid #74424a; border-radius:50%; color:#e8a0a7; font-size:10px; }.addon-preview-note p { margin:0; }.addon-preview-note strong { color:#e9dfe1; }

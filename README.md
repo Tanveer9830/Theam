@@ -50,6 +50,8 @@ sudo -u www-data php artisan p:extension:install /path/to/atyro-installer.pteroe
 
 Replace `www-data` with the account that owns the Panel installation. The server navigation will show **Add-ons** and the console will show an installer link. Users need file read and file create permission for the install flow; FiveM ZIP extraction also requires file archive permission.
 
+The extension package carries its own ATYRO game icon, shown on the Panel's extension card and in the installer screen.
+
 Minecraft starts with LuckPerms, EssentialsX, and ViaVersion from Modrinth. Select a loader and exact Minecraft version first. The extension checks the downloaded JAR against the catalog SHA-512 and does not overwrite an existing file or auto-install dependencies. FiveM imports a trusted ZIP containing one resource folder and its manifest into `/resources/[atyro]`; review the files and add the displayed `ensure` line to `server.cfg` yourself. Check creator licensing and dependencies before use.
 
 ## Update and recover
