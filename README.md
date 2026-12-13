@@ -8,6 +8,8 @@ The theme keeps the exact creator credit **MADE BY TANVEER**. It does not replac
 
 Open the [ATYRO CLOUD preview](https://tanveer9830.github.io/Theam/preview/) on desktop or mobile. Switch between Client and Admin, browse the sample server list, and review the console and node layouts.
 
+The interface reflows for narrow phones, tablets, laptops, and large desktop screens. It uses system font fallbacks and includes touch-sized controls, iOS safe-area spacing, and input sizing that avoids Safari's automatic zoom on focus.
+
 The preview is self-contained and uses fictional names, addresses, status, and metrics. Its buttons demonstrate the interface only; no request is sent to Pterodactyl. The actual theme continues to use the Panel's APIs and permission checks.
 
 ## Verified compatibility

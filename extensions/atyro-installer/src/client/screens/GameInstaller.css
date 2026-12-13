@@ -2,13 +2,17 @@
     --atyro-accent: var(--atyro-primary, #dc2626);
     --atyro-accent-deep: var(--atyro-deep, #991b1b);
     color: var(--color-foreground, #f4f4f5);
+    width: 100%;
+    min-width: 0;
     max-width: 1180px;
     margin: 0 auto;
     padding: 2rem clamp(1rem, 3vw, 2.25rem) 3rem;
+    padding-bottom: max(3rem, env(safe-area-inset-bottom));
     font-family: inherit;
 }
 .atyro-installer *, .atyro-console-addons * { box-sizing: border-box; }
 .atyro-installer button, .atyro-installer input, .atyro-installer select { font: inherit; }
+.atyro-installer button:focus-visible { outline:2px solid #fca5a5; outline-offset:2px; }
 .atyro-installer__heading { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; margin-bottom:1.35rem; }
 .atyro-installer__title-row { display:flex; align-items:center; gap:1rem; min-width:0; }
 .atyro-installer__brand-icon { display:block; width:58px; height:58px; flex:none; border:1px solid rgba(248,113,113,.27); border-radius:15px; box-shadow:0 10px 28px rgba(127,29,29,.2); }
@@ -16,11 +20,11 @@
 .atyro-installer__eyebrow span { color:var(--atyro-accent); padding:0 .35rem; }
 .atyro-installer__heading h1 { margin:.32rem 0 .3rem; font-size:clamp(1.75rem,3vw,2.4rem); letter-spacing:-.045em; line-height:1.1; }
 .atyro-installer__intro,.atyro-installer__muted { margin:0; color:#a1a1aa; line-height:1.6; }
-.atyro-installer__server { display:flex; align-items:center; gap:.6rem; border:1px solid #27272a; border-radius:999px; padding:.55rem .85rem; background:#18181b; color:#e4e4e7; font-size:.82rem; }
+.atyro-installer__server { display:flex; align-items:center; gap:.6rem; max-width:100%; min-width:0; overflow-wrap:anywhere; border:1px solid #27272a; border-radius:999px; padding:.55rem .85rem; background:#18181b; color:#e4e4e7; font-size:.82rem; }
 .atyro-installer__server span { color:#4ade80; font-size:.55rem; }
 .atyro-installer__notice { border:1px solid rgba(220,38,38,.24); background:linear-gradient(110deg,rgba(127,29,29,.2),rgba(24,24,27,.75)); border-radius:12px; padding:.9rem 1rem; color:#d4d4d8; font-size:.88rem; line-height:1.55; }
 .atyro-installer__notice strong { color:#fff; }
-.atyro-installer__tabs { display:flex; gap:.4rem; border-bottom:1px solid #27272a; margin:1.5rem 0 1.1rem; }
+.atyro-installer__tabs { display:flex; gap:.4rem; max-width:100%; border-bottom:1px solid #27272a; margin:1.5rem 0 1.1rem; }
 .atyro-installer__tabs button { cursor:pointer; border:0; border-bottom:2px solid transparent; background:none; color:#a1a1aa; padding:.75rem .9rem; font-size:.9rem; font-weight:650; }
 .atyro-installer__tabs button.is-active { color:#fff; border-bottom-color:var(--atyro-accent); }
 .atyro-installer__message { border-radius:10px; padding:.8rem 1rem; margin:0 0 1rem; font-size:.87rem; line-height:1.5; }
@@ -84,6 +88,7 @@
 .atyro-zip-summary > div { display:grid; gap:.22rem; }
 .atyro-zip-summary strong { font-size:.9rem; }
 .atyro-zip-summary span:last-child { color:#a1a1aa; font-size:.75rem; }
+.atyro-zip-summary code { max-width:100%; overflow-wrap:anywhere; white-space:normal; }
 .atyro-installer__fivem-notes { margin:1.2rem 0; border-top:1px solid #27272a; padding-top:1rem; }
 .atyro-installer__fivem-notes h3 { margin:0 0 .6rem; font-size:.9rem; }
 .atyro-installer__fivem-notes ul { margin:0; padding-left:1.1rem; color:#a1a1aa; font-size:.81rem; line-height:1.7; }
@@ -95,17 +100,40 @@
 .atyro-console-addons p { margin:0; color:#a1a1aa; font-size:.77rem; line-height:1.45; }
 .atyro-console-addons a { flex:none; padding:.62rem .8rem; border:1px solid #7f1d1d; border-radius:8px; background:#991b1b; color:#fff; text-decoration:none; font-size:.8rem; font-weight:700; }
 .atyro-console-addons a:hover { background:#b91c1c; }
+@media (max-width:860px) {
+    .atyro-installer__heading { align-items:flex-start; flex-direction:column; }
+    .atyro-installer__server { align-self:flex-start; }
+}
 @media (max-width:650px) {
-    .atyro-installer { padding:1.25rem .9rem 2rem; }
+    .atyro-installer { padding:1.25rem .9rem 2rem; padding-right:max(.9rem,env(safe-area-inset-right)); padding-bottom:max(2rem,env(safe-area-inset-bottom)); padding-left:max(.9rem,env(safe-area-inset-left)); }
     .atyro-installer__heading { align-items:flex-start; flex-direction:column; }
     .atyro-installer__title-row { align-items:flex-start; gap:.8rem; }
     .atyro-installer__brand-icon { width:48px; height:48px; border-radius:13px; }
     .atyro-installer__server { align-self:flex-start; }
+    .atyro-installer__notice { font-size:.9rem; }
+    .atyro-installer__tabs { overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .atyro-installer__tabs::-webkit-scrollbar { display:none; }
+    .atyro-installer__tabs button { min-height:44px; flex:none; padding:.65rem .8rem; }
     .atyro-installer__search > div,.atyro-installer__install-review,.atyro-zip-summary { align-items:stretch; flex-direction:column; }
-    .atyro-installer__search button { min-height:42px; }
+    .atyro-installer__search input,.atyro-installer__filters input,.atyro-installer__filters select { min-height:46px; font-size:16px; }
+    .atyro-installer__search button { width:100%; min-height:46px; }
+    .atyro-installer__filters { align-items:stretch; }
+    .atyro-installer__filters label { width:100%; }
+    .atyro-installer__path { padding:.2rem 0; }
+    .atyro-installer__install-review { align-items:stretch; }
+    .atyro-installer__primary { min-height:46px; white-space:normal; }
+    .atyro-installer__starters button { min-height:42px; padding:.5rem .8rem; }
     .atyro-version { align-items:flex-start; flex-direction:column; }
-    .atyro-version button { width:100%; }
-    .atyro-installer__section-heading { align-items:flex-start; }
+    .atyro-version button { width:100%; min-height:44px; }
+    .atyro-installer__section-heading { align-items:flex-start; min-width:0; }
+    .atyro-installer__section-heading > div { min-width:0; }
+    .atyro-installer__section-heading a { min-height:40px; display:inline-flex; align-items:center; }
+    .atyro-installer__catalog { grid-template-columns:minmax(0,1fr); }
+    .atyro-project { min-width:0; }
+    .atyro-project__content { overflow-wrap:anywhere; }
+    .atyro-dropzone { min-height:180px; padding:1.6rem 1rem; }
+    .atyro-zip-summary { min-width:0; }
+    .atyro-installer__footer { padding-inline:.25rem; font-size:.78rem; }
     .atyro-console-addons { align-items:flex-start; flex-direction:column; }
-    .atyro-console-addons a { width:100%; text-align:center; }
+    .atyro-console-addons a { width:100%; min-height:44px; display:grid; place-items:center; text-align:center; }
 }

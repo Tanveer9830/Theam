@@ -21,11 +21,12 @@ CI tests the legacy adapter separately on Pterodactyl v1.11.11 and v1.12.3. Manu
 
 ## Manual review checklist
 
-- [ ] Review the browser preview on desktop and mobile.
+- [ ] Review the browser preview at 320px, 390px, 768px, laptop width, and desktop width; check for horizontal scrolling and clipped controls.
+- [ ] On iOS Safari, check safe-area spacing, input focus zoom, file selection, and touch targets; check the same flows in macOS Safari and a Windows browser.
 - [ ] Confirm the sample-data label is visible and each preview-only control is clearly described.
 - [ ] Install the native package on a disposable 2.0.0 Panel, preview it, then activate it.
 - [ ] Test sign-in, password reset, two-factor authentication, and password managers.
-- [ ] Check sidebar navigation, mobile drawer, focus visibility, and reduced motion.
+- [ ] Check sidebar navigation, mobile drawer, touch targets, focus visibility, and reduced motion.
 - [ ] Check server search, pagination, cards, and permission-aware power controls.
 - [ ] Verify resource values against Panel metrics.
 - [ ] Review branding, color schemes, logo, background, and effects settings.
